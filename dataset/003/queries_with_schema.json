@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Enrollments from Fall 2024",
+    "canonical_intents": [
+      "Retrieve enrollment records for the Fall 2024 semester"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"semester\",\n      \"value\": \"Fall 2024\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Students majoring in Computer Science",
+    "canonical_intents": [
+      "Retrieve all students whose major is Computer Science"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"major\",\n      \"value\": \"Computer Science\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Courses worth more than 3 credits",
+    "canonical_intents": [
+      "Find courses where credits are greater than 3"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"credits\",\n      \"value\": 3\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Enrollments with grade A",
+    "canonical_intents": [
+      "Find all enrollments where grade equals \"A\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"grade\",\n      \"value\": \"A\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Courses taught by instructors from CS",
+    "canonical_intents": [
+      "Find courses where the instructor's department is \"CS\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Instructor\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"department\",\n          \"value\": \"CS\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

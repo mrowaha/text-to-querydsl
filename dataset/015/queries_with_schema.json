@@ -1,0 +1,59 @@
+{
+  "query_001": {
+    "original_query": "Find all reservations for tonight",
+    "canonical_intents": [
+      "Find all reservations scheduled for today's date",
+      "Find all reservations scheduled for evening hours (e.g., 6 PM to midnight) of today",
+      "Find all reservations scheduled for the upcoming evening (could be today or tomorrow depending on current time)"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Reservation\": {\n      \"queryDsl\": {\n        \"and\": [\n          {\n            \"gte\": {\n              \"field\": \"reservationDate\",\n              \"value\": {\n                \"currentDate\": {}\n              }\n            }\n          },\n          {\n            \"lt\": {\n              \"field\": \"reservationDate\",\n              \"value\": {\n                \"add\": [\n                  {\n                    \"currentDate\": {}\n                  },\n                  1,\n                  \"days\"\n                ]\n              }\n            }\n          }\n        ]\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Reservation\": {\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"reservationDate\",\n          \"value\": {\n            \"currentDate\": {}\n          }\n        },\n        \"lt\": {\n          \"field\": \"reservationDate\",\n          \"value\": {\n            \"add\": [\n              {\n                \"currentDate\": {}\n              },\n              1\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Reservation\": {\n      \"queryDsl\": {\n        \"must\": [\n          {\n            \"gte\": {\n              \"field\": \"reservationDate\",\n              \"value\": {\n                \"currentDate\": {}\n              }\n            }\n          },\n          {\n            \"lt\": {\n              \"field\": \"reservationDate\",\n              \"value\": {\n                \"add\": [\n                  {\n                    \"currentDate\": {}\n                  },\n                  1\n                ]\n              }\n            }\n          }\n        ]\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show menu items with ingredients from local suppliers",
+    "canonical_intents": [
+      "Find menu items that have ingredients supplied by local suppliers (where supplier.isLocal = true)"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Menu\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"MenuItem\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Ingredient\": {\n              \"queryDsl\": {},\n              \"relations\": {\n                \"Supplier\": {\n                  \"queryDsl\": {\n                    \"eq\": {\n                      \"field\": \"isLocal\",\n                      \"value\": true\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Find restaurants in Ankara with Michelin stars",
+    "canonical_intents": [
+      "Find restaurants located in Ankara that have a star rating"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"starRating\",\n      \"value\": 0\n    }\n  },\n  \"relations\": {\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"City\": {\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"cityName\",\n              \"value\": \"Ankara\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Show orders with special dietary requests",
+    "canonical_intents": [
+      "Show orders where customers have dietary restrictions",
+      "Show orders where order items have special requests",
+      "Show orders where customers have dietary restrictions and order items have special requests",
+      "Show orders with customer dietary restriction information",
+      "Show orders with order item special request information"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Order\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Customer\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"DietaryRestriction\": {\n              \"queryDsl\": {\n                \"exists\": {\n                  \"relation\": \"DietaryRestriction\",\n                  \"queryDsl\": {}\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Order\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Customer\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"DietaryRestriction\": {\n              \"queryDsl\": {\n                \"exists\": {\n                  \"relation\": \"DietaryRestriction\",\n                  \"queryDsl\": {}\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Order\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Customer\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"DietaryRestriction\": {\n              \"queryDsl\": {\n                \"exists\": true\n              }\n            }\n          }\n        },\n        \"OrderItem\": {\n          \"queryDsl\": {\n                \"isNotNull\": {\n                  \"field\": \"specialRequest\"\n                }\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Order\": {\n      \"queryDsl\": {\n        \"should\": [\n          {\n            \"exists\": {\n              \"relation\": \"Customer\",\n              \"queryDsl\": {\n                \"exists\": {\n                  \"relation\": \"DietaryRestriction\",\n                  \"queryDsl\": {}\n                }\n              }\n            }\n          },\n          {\n            \"exists\": {\n              \"relation\": \"OrderItem\",\n              \"queryDsl\": {\n                \"isNotNull\": {\n                  \"field\": \"specialRequest\"\n                }\n              }\n            }\n          }\n        ]\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Order\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Customer\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"DietaryRestriction\": {\n              \"queryDsl\": {\n                \"exists\": {\n                  \"relation\": \"DietaryRestriction\",\n                  \"queryDsl\": {}\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Find chefs specialized in Italian cuisine",
+    "canonical_intents": [
+      "Find chefs who have Italian cuisine as their specialization"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Menu\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"MenuItem\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Recipe\": {\n              \"queryDsl\": {},\n              \"relations\": {\n                \"Chef\": {\n                  \"queryDsl\": {},\n                  \"relations\": {\n                    \"Specialization\": {\n                      \"queryDsl\": {\n                        \"eq\": {\n                          \"field\": \"cuisineType\",\n                          \"value\": \"Italian\"\n                        }\n                      }\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

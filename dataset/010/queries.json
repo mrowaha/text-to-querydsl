@@ -1,0 +1,149 @@
+{
+  "query_001": {
+    "query": "Projects with status in progress",
+    "pruned_schema": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "in progress"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Projects starting in January 2025",
+    "pruned_schema": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "fields": [
+        {
+          "name": "startDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "between": {
+          "field": "startDate",
+          "value": [
+            "2025-01-01T00:00:00Z",
+            "2025-01-31T23:59:59Z"
+          ]
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Projects with budget over 100000 dollars",
+    "pruned_schema": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "fields": [
+        {
+          "name": "budget",
+          "type": "float"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "budget",
+          "value": 100000
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Projects managed by Sarah Johnson",
+    "pruned_schema": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "ProjectManager",
+          "type": "object",
+          "schema_id": "cccc2222-dddd-3333-eeee-444455556666",
+          "fields": [
+            {
+              "name": "managerName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "ProjectManager": {
+          "queryDsl": {
+            "eq": {
+              "field": "managerName",
+              "value": "Sarah Johnson"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Projects assigned to Engineering team",
+    "pruned_schema": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Team",
+          "type": "object",
+          "schema_id": "dddd3333-eeee-4444-ffff-555566667777",
+          "fields": [
+            {
+              "name": "teamName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Team": {
+          "queryDsl": {
+            "eq": {
+              "field": "teamName",
+              "value": "Engineering"
+            }
+          }
+        }
+      }
+    }
+  }
+}

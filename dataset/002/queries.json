@@ -1,0 +1,153 @@
+{
+  "query_001": {
+    "query": "Show all reviews with rating 5",
+    "pruned_schema": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "fields": [
+        {
+          "name": "rating",
+          "type": "integer"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "rating",
+          "value": 5
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Reviews written in the last 30 days",
+    "pruned_schema": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "fields": [
+        {
+          "name": "createdAt",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "createdAt",
+          "value": {
+            "subtract": [
+              {
+                "currentDate": {}
+              },
+              30
+            ]
+          }
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Reviews that mention good quality",
+    "pruned_schema": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "fields": [
+        {
+          "name": "comment",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "containsIgnoreCase": {
+          "field": "comment",
+          "value": "good quality"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Reviews for electronics products",
+    "pruned_schema": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "fields": [],
+      "children": [
+        {
+          "name": "Product",
+          "type": "object",
+          "schema_id": "22222222-aaaa-bbbb-cccc-222222222222",
+          "fields": [
+            {
+              "name": "category",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Product": {
+          "queryDsl": {
+            "eq": {
+              "field": "category",
+              "value": "electronics"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Reviews written by customers with a Gmail email",
+    "pruned_schema": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "fields": [],
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "44444444-aaaa-bbbb-cccc-444444444444",
+          "fields": [
+            {
+              "name": "email",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Customer": {
+          "queryDsl": {
+            "endsWithIgnoreCase": {
+              "field": "email",
+              "value": "@gmail.com"
+            }
+          }
+        }
+      }
+    }
+  }
+}

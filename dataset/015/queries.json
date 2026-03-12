@@ -1,0 +1,319 @@
+{
+  "query_001": {
+    "query": "Find all reservations for tonight",
+    "pruned_schema": {
+      "name": "Restaurant",
+      "type": "object",
+      "schema_id": "restaurant-root-aa11-bb22-cc33-dd44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Reservation",
+          "type": "array",
+          "schema_id": "reservation-bb22-cc33-dd44-ee55",
+          "fields": [
+            {
+              "name": "reservationDate",
+              "type": "datetime"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Reservation": {
+          "queryDsl": {
+            "between": {
+              "field": "reservationDate",
+              "value": [
+                {
+                  "currentDate": {}
+                },
+                {
+                  "add": [
+                    {
+                      "currentDate": {}
+                    },
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show menu items with ingredients from local suppliers",
+    "pruned_schema": {
+      "name": "Restaurant",
+      "type": "object",
+      "schema_id": "restaurant-root-aa11-bb22-cc33-dd44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Menu",
+          "type": "array",
+          "schema_id": "menu-aa33-bb44-cc55-dd66",
+          "fields": [],
+          "children": [
+            {
+              "name": "MenuItem",
+              "type": "object",
+              "schema_id": "menuitem-bb44-cc55-dd66-ee77",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Ingredient",
+                  "type": "array",
+                  "schema_id": "ingredient-cc55-dd66-ee77-ff88",
+                  "fields": [],
+                  "children": [
+                    {
+                      "name": "Supplier",
+                      "type": "object",
+                      "schema_id": "supplier-dd66-ee77-ff88-aa99",
+                      "fields": [
+                        {
+                          "name": "isLocal",
+                          "type": "boolean"
+                        }
+                      ],
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Menu": {
+          "queryDsl": {},
+          "relations": {
+            "MenuItem": {
+              "queryDsl": {},
+              "relations": {
+                "Ingredient": {
+                  "queryDsl": {},
+                  "relations": {
+                    "Supplier": {
+                      "queryDsl": {
+                        "isTrue": {
+                          "field": "isLocal"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Find restaurants in Ankara with Michelin stars",
+    "pruned_schema": {
+      "name": "Restaurant",
+      "type": "object",
+      "schema_id": "restaurant-root-aa11-bb22-cc33-dd44",
+      "fields": [
+        {
+          "name": "starRating",
+          "type": "integer"
+        }
+      ],
+      "children": [
+        {
+          "name": "Location",
+          "type": "object",
+          "schema_id": "location-bb22-cc33-dd44-ee55",
+          "fields": [],
+          "children": [
+            {
+              "name": "City",
+              "type": "object",
+              "schema_id": "city-cc33-dd44-ee55-ff66",
+              "fields": [
+                {
+                  "name": "cityName",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "starRating",
+          "value": 0
+        }
+      },
+      "relations": {
+        "Location": {
+          "queryDsl": {},
+          "relations": {
+            "City": {
+              "queryDsl": {
+                "eq": {
+                  "field": "cityName",
+                  "value": "Ankara"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Show orders with special dietary requests",
+    "pruned_schema": {
+      "name": "Restaurant",
+      "type": "object",
+      "schema_id": "restaurant-root-aa11-bb22-cc33-dd44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Order",
+          "type": "array",
+          "schema_id": "order-aa55-bb66-cc77-dd88",
+          "fields": [],
+          "children": [
+            {
+              "name": "OrderItem",
+              "type": "array",
+              "schema_id": "orderitem-ee99-ff00-aa11-bb22",
+              "fields": [
+                {
+                  "name": "specialRequest",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Order": {
+          "queryDsl": {},
+          "relations": {
+            "OrderItem": {
+              "queryDsl": {
+                "isNotNull": {
+                  "field": "specialRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Find chefs specialized in Italian cuisine",
+    "pruned_schema": {
+      "name": "Restaurant",
+      "type": "object",
+      "schema_id": "restaurant-root-aa11-bb22-cc33-dd44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Menu",
+          "type": "array",
+          "schema_id": "menu-aa33-bb44-cc55-dd66",
+          "fields": [],
+          "children": [
+            {
+              "name": "MenuItem",
+              "type": "object",
+              "schema_id": "menuitem-bb44-cc55-dd66-ee77",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Recipe",
+                  "type": "object",
+                  "schema_id": "recipe-aa99-bb00-cc11-dd22",
+                  "fields": [],
+                  "children": [
+                    {
+                      "name": "Chef",
+                      "type": "object",
+                      "schema_id": "chef-bb00-cc11-dd22-ee33",
+                      "fields": [],
+                      "children": [
+                        {
+                          "name": "Specialization",
+                          "type": "array",
+                          "schema_id": "specialization-cc11-dd22-ee33-ff44",
+                          "fields": [
+                            {
+                              "name": "cuisineType",
+                              "type": "string"
+                            }
+                          ],
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Menu": {
+          "queryDsl": {},
+          "relations": {
+            "MenuItem": {
+              "queryDsl": {},
+              "relations": {
+                "Recipe": {
+                  "queryDsl": {},
+                  "relations": {
+                    "Chef": {
+                      "queryDsl": {},
+                      "relations": {
+                        "Specialization": {
+                          "queryDsl": {
+                            "eq": {
+                              "field": "cuisineType",
+                              "value": "Italian"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

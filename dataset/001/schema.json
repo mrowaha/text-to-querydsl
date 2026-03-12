@@ -1,0 +1,114 @@
+{
+  "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413": {
+    "name": "Order",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "root": true,
+    "hierarchy": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "a1c2b3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6",
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "d4c3b2a1-0f9e-8d7c-6b5a-4e3f2a1b0c9d",
+              "children": [
+                {
+                  "name": "Vendor",
+                  "type": "object",
+                  "schema_id": "9e8d7c6b-5a4f-3e2d-1c0b-9a8b7c6d54e3",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "f1e2d3c4-b5a6-7b8c-9d0e-f1a2b3c4d5e6",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "a1c2b3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6": {
+    "name": "OrderItem",
+    "schema_id": "a1c2b3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6",
+    "fields": [
+      {
+        "name": "quantity",
+        "type": "integer"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      }
+    ]
+  },
+  "d4c3b2a1-0f9e-8d7c-6b5a-4e3f2a1b0c9d": {
+    "name": "Product",
+    "schema_id": "d4c3b2a1-0f9e-8d7c-6b5a-4e3f2a1b0c9d",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "category",
+        "type": "string"
+      }
+    ]
+  },
+  "9e8d7c6b-5a4f-3e2d-1c0b-9a8b7c6d54e3": {
+    "name": "Vendor",
+    "schema_id": "9e8d7c6b-5a4f-3e2d-1c0b-9a8b7c6d54e3",
+    "fields": [
+      {
+        "name": "vendorName",
+        "type": "string"
+      },
+      {
+        "name": "contactEmail",
+        "type": "string"
+      }
+    ]
+  },
+  "f1e2d3c4-b5a6-7b8c-9d0e-f1a2b3c4d5e6": {
+    "name": "Customer",
+    "schema_id": "f1e2d3c4-b5a6-7b8c-9d0e-f1a2b3c4d5e6",
+    "fields": [
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "type": "string"
+      }
+    ]
+  }
+}

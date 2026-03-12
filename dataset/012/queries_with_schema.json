@@ -1,0 +1,49 @@
+{
+  "query_001": {
+    "original_query": "Find all patients admitted in the last week",
+    "canonical_intents": [
+      "Find all patients with admission dates within the last 7 days from today"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Admission\": {\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"admissionDate\",\n          \"value\": {\n            \"subtract\": [\n              {\n                \"currentDate\": {}\n              },\n              7\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show patients diagnosed with diabetes",
+    "canonical_intents": [
+      "Retrieve all patients who have been diagnosed with diabetes"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"exists\": {\n      \"relation\": \"Diagnosis\",\n      \"queryDsl\": {\n        \"exists\": {\n          \"relation\": \"Disease\",\n          \"queryDsl\": {\n            \"like\": {\n              \"field\": \"diseaseName\",\n              \"value\": \"%diabetes%\"\n            }\n          }\n        }\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Find all surgeries performed by Dr. Mehmet",
+    "canonical_intents": [
+      "Find all surgeries where the surgeon's name is \"Dr. Mehmet\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Surgery\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Surgeon\": {\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"surgeonName\",\n              \"value\": \"Dr. Mehmet\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Patients with prescriptions for antibiotics",
+    "canonical_intents": [
+      "Find patients who have prescriptions where the medication name contains terms related to antibiotics",
+      "Find patients who have prescriptions where the active ingredient is a known antibiotic compound"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Prescription\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Medication\": {\n          \"queryDsl\": {\n            \"should\": [\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"medicationName\",\n                  \"value\": \"antibiotic\"\n                }\n              },\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"activeIngredient\",\n                  \"value\": \"antibiotic\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Prescription\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Medication\": {\n          \"queryDsl\": {\n            \"or\": [\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"medicationName\",\n                  \"value\": \"antibiotic\"\n                }\n              },\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"activeIngredient\",\n                  \"value\": \"antibiotic\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show emergency admissions from Ankara",
+    "canonical_intents": [
+      "Show emergency admissions from hospitals located in Ankara"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Admission\": {\n      \"queryDsl\": {\n        \"must\": [\n          {\n            \"eq\": {\n              \"field\": \"admissionType\",\n              \"value\": \"emergency\"\n            }\n          }\n        ]\n      },\n      \"relations\": {\n        \"Department\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Hospital\": {\n              \"queryDsl\": {},\n              \"relations\": {\n                \"City\": {\n                  \"queryDsl\": {\n                    \"must\": [\n                      {\n                        \"eq\": {\n                          \"field\": \"cityName\",\n                          \"value\": \"Ankara\"\n                        }\n                      }\n                    ]\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

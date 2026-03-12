@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find all orders where status equals \"shipped\""
+  ],
+  "query_002": [
+    "Find orders where the placedAt date is today"
+  ],
+  "query_003": [
+    "Find orders where placedAt is after January 1st, 2024"
+  ],
+  "query_004": [
+    "Find orders where the customer's email address contains \"gmail.com\""
+  ],
+  "query_005": [
+    "Find all orders that have at least one order item"
+  ]
+}

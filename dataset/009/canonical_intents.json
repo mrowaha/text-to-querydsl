@@ -1,0 +1,18 @@
+{
+  "query_001": [
+    "Get employees where department.departmentName equals \"Engineering\""
+  ],
+  "query_002": [
+    "Find all employees with hire dates in the year 2024"
+  ],
+  "query_003": [
+    "Find all employees with salary greater than 100000"
+  ],
+  "query_004": [
+    "Find employees where the workLocation field contains \"Ankara\"",
+    "Find employees whose associated Office has city field equal to \"Ankara\""
+  ],
+  "query_005": [
+    "Find all employees where performanceRating equals \"excellent\""
+  ]
+}

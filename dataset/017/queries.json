@@ -1,0 +1,247 @@
+{
+  "query_001": {
+    "query": "Find films in production starting in 2025",
+    "pruned_schema": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "fields": [
+        {
+          "name": "productionStatus",
+          "type": "string"
+        }
+      ],
+      "children": [
+        {
+          "name": "Production",
+          "type": "object",
+          "schema_id": "production-yy22-xx33-ww44-vv55",
+          "fields": [
+            {
+              "name": "startDate",
+              "type": "date"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "productionStatus",
+          "value": "in production"
+        }
+      },
+      "relations": {
+        "Production": {
+          "queryDsl": {
+            "gte": {
+              "field": "startDate",
+              "value": "2025-01-01T00:00:00Z"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show movies directed by Turkish filmmakers",
+    "pruned_schema": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Production",
+          "type": "object",
+          "schema_id": "production-yy22-xx33-ww44-vv55",
+          "fields": [],
+          "children": [
+            {
+              "name": "Director",
+              "type": "object",
+              "schema_id": "director-uu66-tt77-ss88-rr99",
+              "fields": [
+                {
+                  "name": "nationality",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Production": {
+          "queryDsl": {},
+          "relations": {
+            "Director": {
+              "queryDsl": {
+                "eq": {
+                  "field": "nationality",
+                  "value": "Turkish"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Find films with budget over 10 million dollars",
+    "pruned_schema": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Budget",
+          "type": "object",
+          "schema_id": "budget-dd33-cc44-bb55-aa66",
+          "fields": [
+            {
+              "name": "totalBudget",
+              "type": "float"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Budget": {
+          "queryDsl": {
+            "gt": {
+              "field": "totalBudget",
+              "value": 10000000
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Movies featuring award-winning actors",
+    "pruned_schema": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Cast",
+          "type": "array",
+          "schema_id": "cast-qq00-pp11-oo22-nn33",
+          "fields": [],
+          "children": [
+            {
+              "name": "Actor",
+              "type": "object",
+              "schema_id": "actor-pp11-oo22-nn33-mm44",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Award",
+                  "type": "array",
+                  "schema_id": "award-tt77-ss88-rr99-qq00",
+                  "fields": [],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Cast": {
+          "queryDsl": {},
+          "relations": {
+            "Actor": {
+              "queryDsl": {},
+              "relations": {
+                "Award": {
+                  "queryDsl": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show films shooting on location in Istanbul",
+    "pruned_schema": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "fields": [],
+      "children": [
+        {
+          "name": "Location",
+          "type": "array",
+          "schema_id": "location-hh99-gg00-ff11-ee22",
+          "fields": [],
+          "children": [
+            {
+              "name": "ShootingLocation",
+              "type": "object",
+              "schema_id": "shootinglocation-gg00-ff11-ee22-dd33",
+              "fields": [],
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-ff11-ee22-dd33-cc44",
+                  "fields": [
+                    {
+                      "name": "cityName",
+                      "type": "string"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Location": {
+          "queryDsl": {},
+          "relations": {
+            "ShootingLocation": {
+              "queryDsl": {},
+              "relations": {
+                "City": {
+                  "queryDsl": {
+                    "eq": {
+                      "field": "cityName",
+                      "value": "Istanbul"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

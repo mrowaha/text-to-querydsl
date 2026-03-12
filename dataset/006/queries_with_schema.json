@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Products with price less than 50",
+    "canonical_intents": [
+      "Find products where the price is less than 50"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"price\",\n      \"value\": 50\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Products in Electronics category",
+    "canonical_intents": [
+      "Retrieve all products that belong to the Electronics category"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"exists\": {\n      \"relation\": \"Category\",\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"categoryName\",\n          \"value\": \"Electronics\"\n        }\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Products from suppliers in China",
+    "canonical_intents": [
+      "Find products where the supplier's country is China"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Supplier\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"country\",\n          \"value\": \"China\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Products with stock quantity below 10",
+    "canonical_intents": [
+      "Find products where stockQuantity is less than 10"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"stockQuantity\",\n      \"value\": 10\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Products with rating above 4",
+    "canonical_intents": [
+      "Find products that have reviews with ratings greater than 4"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"exists\": {\n      \"relation\": \"Review\",\n      \"queryDsl\": {\n        \"gt\": {\n          \"field\": \"rating\",\n          \"value\": 4\n        }\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  }
+}

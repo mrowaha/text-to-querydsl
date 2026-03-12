@@ -1,0 +1,171 @@
+{
+  "query_001": {
+    "query": "Show me orders shipped from Germany",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "fields": [
+        {
+          "name": "shippingAddress",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "containsIgnoreCase": {
+          "field": "shippingAddress",
+          "value": "Germany"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Show me orders from Germany",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "fields": [],
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "bbbb2222-0000-0000-0000-bbbbbbbbbbbb",
+          "fields": [
+            {
+              "name": "country",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Customer": {
+          "queryDsl": {
+            "eq": {
+              "field": "country",
+              "value": "Germany"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Show me expensive orders",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "fields": [
+        {
+          "name": "totalAmount",
+          "type": "number"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "totalAmount",
+          "value": 1000
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Show me orders with electronics",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "cccc3333-0000-0000-0000-cccccccccccc",
+          "fields": [],
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "dddd4444-0000-0000-0000-dddddddddddd",
+              "fields": [
+                {
+                  "name": "category",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {},
+          "relations": {
+            "Product": {
+              "queryDsl": {
+                "eq": {
+                  "field": "category",
+                  "value": "electronics"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show me large orders",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "cccc3333-0000-0000-0000-cccccccccccc",
+          "fields": [
+            {
+              "name": "quantity",
+              "type": "integer"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {
+            "gt": {
+              "field": "quantity",
+              "value": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

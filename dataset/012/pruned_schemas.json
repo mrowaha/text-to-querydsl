@@ -1,0 +1,419 @@
+{
+  "query_001": {
+    "name": "Patient",
+    "type": "object",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Admission",
+        "type": "array",
+        "schema_id": "admission-2222-3333-4444-5555",
+        "fields": [
+          {
+            "name": "admissionDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dischargeDate",
+            "type": "datetime"
+          },
+          {
+            "name": "admissionType",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Patient",
+    "type": "object",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Diagnosis",
+        "type": "array",
+        "schema_id": "diagnosis-9999-aaaa-bbbb-cccc",
+        "fields": [
+          {
+            "name": "diagnosisDate",
+            "type": "datetime"
+          },
+          {
+            "name": "severity",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Disease",
+            "type": "object",
+            "schema_id": "disease-aaaa-bbbb-cccc-dddd",
+            "fields": [
+              {
+                "name": "diseaseName",
+                "type": "string"
+              },
+              {
+                "name": "icdCode",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Patient",
+    "type": "object",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Surgery",
+        "type": "array",
+        "schema_id": "surgery-dddd-eeee-ffff-1111",
+        "fields": [
+          {
+            "name": "surgeryDate",
+            "type": "datetime"
+          },
+          {
+            "name": "surgeryType",
+            "type": "string"
+          },
+          {
+            "name": "duration",
+            "type": "integer"
+          }
+        ],
+        "children": [
+          {
+            "name": "Surgeon",
+            "type": "object",
+            "schema_id": "surgeon-eeee-ffff-1111-2222",
+            "fields": [
+              {
+                "name": "surgeonName",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Specialization",
+                "type": "object",
+                "schema_id": "specialization-7777-8888-9999-aaaa",
+                "fields": [
+                  {
+                    "name": "specializationName",
+                    "type": "string"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "OperatingRoom",
+            "type": "object",
+            "schema_id": "operatingroom-ffff-1111-2222-3333",
+            "fields": [
+              {
+                "name": "roomNumber",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Hospital",
+                "type": "object",
+                "schema_id": "hospital-4444-5555-6666-7777",
+                "fields": [
+                  {
+                    "name": "hospitalName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "type",
+                    "type": "string"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Anesthesiologist",
+            "type": "object",
+            "schema_id": "anesthesiologist-1111-2222-3333-4444",
+            "fields": [
+              {
+                "name": "anesthesiologistName",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Patient",
+    "type": "object",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Prescription",
+        "type": "array",
+        "schema_id": "prescription-bbbb-cccc-dddd-eeee",
+        "fields": [
+          {
+            "name": "prescriptionDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dosage",
+            "type": "string"
+          },
+          {
+            "name": "duration",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Medication",
+            "type": "object",
+            "schema_id": "medication-cccc-dddd-eeee-ffff",
+            "fields": [
+              {
+                "name": "medicationName",
+                "type": "string"
+              },
+              {
+                "name": "activeIngredient",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Patient",
+    "type": "object",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Admission",
+        "type": "array",
+        "schema_id": "admission-2222-3333-4444-5555",
+        "fields": [
+          {
+            "name": "admissionDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dischargeDate",
+            "type": "datetime"
+          },
+          {
+            "name": "admissionType",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Department",
+            "type": "object",
+            "schema_id": "department-3333-4444-5555-6666",
+            "fields": [
+              {
+                "name": "departmentName",
+                "type": "string"
+              },
+              {
+                "name": "floor",
+                "type": "integer"
+              }
+            ],
+            "children": [
+              {
+                "name": "Hospital",
+                "type": "object",
+                "schema_id": "hospital-4444-5555-6666-7777",
+                "fields": [
+                  {
+                    "name": "hospitalName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "type",
+                    "type": "string"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "City",
+                    "type": "object",
+                    "schema_id": "city-5555-6666-7777-8888",
+                    "fields": [
+                      {
+                        "name": "cityName",
+                        "type": "string"
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

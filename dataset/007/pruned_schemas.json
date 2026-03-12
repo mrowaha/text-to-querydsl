@@ -1,0 +1,226 @@
+{
+  "query_001": {
+    "name": "Shipment",
+    "type": "object",
+    "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+    "fields": [
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Order",
+        "type": "object",
+        "schema_id": "2222bbbb-3333-cccc-4444-ddddeeeeffff",
+        "fields": [
+          {
+            "name": "orderTotal",
+            "type": "float"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Address",
+        "type": "object",
+        "schema_id": "3333cccc-4444-dddd-5555-eeeeffffaaaa",
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Carrier",
+        "type": "object",
+        "schema_id": "4444dddd-5555-eeee-6666-ffffaaaabbbb",
+        "fields": [
+          {
+            "name": "carrierName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Shipment",
+    "type": "object",
+    "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+    "fields": [
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Shipment",
+    "type": "object",
+    "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+    "fields": [
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Address",
+        "type": "object",
+        "schema_id": "3333cccc-4444-dddd-5555-eeeeffffaaaa",
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Shipment",
+    "type": "object",
+    "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+    "fields": [
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Carrier",
+        "type": "object",
+        "schema_id": "4444dddd-5555-eeee-6666-ffffaaaabbbb",
+        "fields": [
+          {
+            "name": "carrierName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Shipment",
+    "type": "object",
+    "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+    "fields": [
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Order",
+        "type": "object",
+        "schema_id": "2222bbbb-3333-cccc-4444-ddddeeeeffff",
+        "fields": [
+          {
+            "name": "orderTotal",
+            "type": "float"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

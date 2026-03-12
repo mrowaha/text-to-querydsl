@@ -1,0 +1,104 @@
+{
+  "eeee1111-ffff-2222-aaaa-333344445555": {
+    "name": "Invoice",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "root": true,
+    "hierarchy": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "ffff2222-aaaa-3333-bbbb-444455556666",
+          "children": []
+        },
+        {
+          "name": "Payment",
+          "type": "object",
+          "schema_id": "aaaa3333-bbbb-4444-cccc-555566667777",
+          "children": []
+        },
+        {
+          "name": "LineItem",
+          "type": "array",
+          "schema_id": "bbbb4444-cccc-5555-dddd-666677778888",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "invoiceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "taxAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "ffff2222-aaaa-3333-bbbb-444455556666": {
+    "name": "Customer",
+    "schema_id": "ffff2222-aaaa-3333-bbbb-444455556666",
+    "fields": [
+      {
+        "name": "customerName",
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "customerType",
+        "type": "string"
+      }
+    ]
+  },
+  "aaaa3333-bbbb-4444-cccc-555566667777": {
+    "name": "Payment",
+    "schema_id": "aaaa3333-bbbb-4444-cccc-555566667777",
+    "fields": [
+      {
+        "name": "paymentMethod",
+        "type": "string"
+      },
+      {
+        "name": "paymentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "amountPaid",
+        "type": "float"
+      }
+    ]
+  },
+  "bbbb4444-cccc-5555-dddd-666677778888": {
+    "name": "LineItem",
+    "schema_id": "bbbb4444-cccc-5555-dddd-666677778888",
+    "fields": [
+      {
+        "name": "itemType",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      }
+    ]
+  }
+}

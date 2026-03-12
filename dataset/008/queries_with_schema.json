@@ -1,0 +1,53 @@
+{
+  "query_001": {
+    "original_query": "Invoices with status paid",
+    "canonical_intents": [
+      "Find all invoices where the status is \"paid\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"status\",\n      \"value\": \"paid\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Invoices issued in December 2024",
+    "canonical_intents": [
+      "Retrieve all invoices where the invoiceDate is in December 2024"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"between\": {\n      \"field\": \"invoiceDate\",\n      \"value\": [\"2024-12-01T00:00:00\", \"2024-12-31T23:59:59\"]\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Invoices for amounts over 1000 lira",
+    "canonical_intents": [
+      "Find invoices where totalAmount is greater than 1000"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Invoices for customers in Ankara",
+    "canonical_intents": [
+      "Retrieve invoices where the associated customer's city is Ankara"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"city\",\n          \"value\": \"Ankara\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Invoices that are overdue",
+    "canonical_intents": [
+      "Find invoices where the due date is before the current date and the status is not \"paid\"",
+      "Find invoices where the due date is before the current date and no payment records exist",
+      "Find invoices where the due date is before the current date and the total amount paid is less than the total amount",
+      "Find invoices where the due date is before the current date regardless of payment status"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"must\": [\n      {\n        \"lt\": {\n          \"field\": \"dueDate\",\n          \"value\": {\n            \"currentDate\": {}\n          }\n        }\n      },\n      {\n        \"ne\": {\n          \"field\": \"status\",\n          \"value\": \"paid\"\n        }\n      }\n    ]\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"dueDate\",\n      \"value\": {\n        \"currentDate\": {}\n      }\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"dueDate\",\n      \"value\": {\n        \"currentDate\": {}\n      }\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"dueDate\",\n      \"value\": {\n        \"currentDate\": {}\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  }
+}

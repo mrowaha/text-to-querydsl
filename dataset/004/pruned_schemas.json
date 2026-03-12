@@ -1,0 +1,187 @@
+{
+  "query_001": {
+    "name": "Appointment",
+    "type": "object",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Patient",
+        "type": "object",
+        "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+        "fields": [
+          {
+            "name": "age",
+            "type": "integer"
+          },
+          {
+            "name": "gender",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Doctor",
+        "type": "object",
+        "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+        "fields": [
+          {
+            "name": "specialty",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Appointment",
+    "type": "object",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Appointment",
+    "type": "object",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Patient",
+        "type": "object",
+        "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+        "fields": [
+          {
+            "name": "age",
+            "type": "integer"
+          },
+          {
+            "name": "gender",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Appointment",
+    "type": "object",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Doctor",
+        "type": "object",
+        "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+        "fields": [
+          {
+            "name": "specialty",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Appointment",
+    "type": "object",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Patient",
+        "type": "object",
+        "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+        "fields": [
+          {
+            "name": "age",
+            "type": "integer"
+          },
+          {
+            "name": "gender",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Doctor",
+        "type": "object",
+        "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+        "fields": [
+          {
+            "name": "specialty",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Hospital",
+            "type": "object",
+            "schema_id": "cccccccc-dddd-eeee-ffff-cccccccccccc",
+            "fields": [
+              {
+                "name": "city",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

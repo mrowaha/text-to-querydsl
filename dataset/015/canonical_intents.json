@@ -1,0 +1,23 @@
+{
+  "query_001": [
+    "Find all reservations scheduled for today's date",
+    "Find all reservations scheduled for evening hours (e.g., 6 PM to midnight) of today",
+    "Find all reservations scheduled for the upcoming evening (could be today or tomorrow depending on current time)"
+  ],
+  "query_002": [
+    "Find menu items that have ingredients supplied by local suppliers (where supplier.isLocal = true)"
+  ],
+  "query_003": [
+    "Find restaurants located in Ankara that have a star rating"
+  ],
+  "query_004": [
+    "Show orders where customers have dietary restrictions",
+    "Show orders where order items have special requests",
+    "Show orders where customers have dietary restrictions and order items have special requests",
+    "Show orders with customer dietary restriction information",
+    "Show orders with order item special request information"
+  ],
+  "query_005": [
+    "Find chefs who have Italian cuisine as their specialization"
+  ]
+}

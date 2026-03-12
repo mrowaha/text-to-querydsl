@@ -1,0 +1,18 @@
+{
+  "query_001": [
+    "Find all patients with admission dates within the last 7 days from today"
+  ],
+  "query_002": [
+    "Retrieve all patients who have been diagnosed with diabetes"
+  ],
+  "query_003": [
+    "Find all surgeries where the surgeon's name is \"Dr. Mehmet\""
+  ],
+  "query_004": [
+    "Find patients who have prescriptions where the medication name contains terms related to antibiotics",
+    "Find patients who have prescriptions where the active ingredient is a known antibiotic compound"
+  ],
+  "query_005": [
+    "Show emergency admissions from hospitals located in Ankara"
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "query_001": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Customer",
+        "type": "object",
+        "schema_id": "customer-2b3c-4d5e-6f7a-8b9c",
+        "fields": [
+          {
+            "name": "customerId",
+            "type": "string"
+          },
+          {
+            "name": "customerName",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "phone",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Address",
+            "type": "array",
+            "schema_id": "address-3c4d-5e6f-7a8b-9c0d",
+            "fields": [
+              {
+                "name": "streetAddress",
+                "type": "string"
+              },
+              {
+                "name": "postalCode",
+                "type": "string"
+              },
+              {
+                "name": "addressType",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "City",
+                "type": "object",
+                "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                "fields": [
+                  {
+                    "name": "cityName",
+                    "type": "string"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "OrderItem",
+        "type": "array",
+        "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+        "fields": [
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "unitPrice",
+            "type": "float"
+          },
+          {
+            "name": "subtotal",
+            "type": "float"
+          }
+        ],
+        "children": [
+          {
+            "name": "Product",
+            "type": "object",
+            "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+            "fields": [
+              {
+                "name": "productId",
+                "type": "string"
+              },
+              {
+                "name": "productName",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Seller",
+                "type": "object",
+                "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+                "fields": [
+                  {
+                    "name": "sellerId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "sellerName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "isVerified",
+                    "type": "boolean"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "Warehouse",
+                    "type": "array",
+                    "schema_id": "warehouse-2f3a-4b5c-6d7e-8f9a",
+                    "fields": [
+                      {
+                        "name": "warehouseId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "warehouseName",
+                        "type": "string"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "Location",
+                        "type": "object",
+                        "schema_id": "location-3a4b-5c6d-7e8f-9a0b",
+                        "fields": [
+                          {
+                            "name": "address",
+                            "type": "string"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "name": "City",
+                            "type": "object",
+                            "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                            "fields": [
+                              {
+                                "name": "cityName",
+                                "type": "string"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "name": "Country",
+                                "type": "object",
+                                "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                                "fields": [
+                                  {
+                                    "name": "countryName",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "name": "countryCode",
+                                    "type": "string"
+                                  }
+                                ],
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "BusinessLicense",
+                    "type": "object",
+                    "schema_id": "businesslicense-4b5c-6d7e-8f9a-0b1c",
+                    "fields": [
+                      {
+                        "name": "licenseNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "expiryDate",
+                        "type": "date"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "IssuingAuthority",
+                        "type": "object",
+                        "schema_id": "issuingauthority-5c6d-7e8f-9a0b-1c2d",
+                        "fields": [
+                          {
+                            "name": "authorityName",
+                            "type": "string"
+                          }
+                        ],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Brand",
+                "type": "object",
+                "schema_id": "brand-8f9a-0b1c-2d3e-4f5a",
+                "fields": [
+                  {
+                    "name": "brandName",
+                    "type": "string"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "Manufacturer",
+                    "type": "object",
+                    "schema_id": "manufacturer-9a0b-1c2d-3e4f-5a6b",
+                    "fields": [
+                      {
+                        "name": "manufacturerName",
+                        "type": "string"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "Country",
+                        "type": "object",
+                        "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                        "fields": [
+                          {
+                            "name": "countryName",
+                            "type": "string"
+                          },
+                          {
+                            "name": "countryCode",
+                            "type": "string"
+                          }
+                        ],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Shipment",
+        "type": "object",
+        "schema_id": "shipment-5a6b-7c8d-9e0f-1a2b",
+        "fields": [
+          {
+            "name": "trackingNumber",
+            "type": "string"
+          },
+          {
+            "name": "shipmentDate",
+            "type": "datetime"
+          },
+          {
+            "name": "deliveryType",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "ShippingAddress",
+            "type": "object",
+            "schema_id": "shippingaddress-7c8d-9e0f-1a2b-3c4d",
+            "fields": [
+              {
+                "name": "recipientName",
+                "type": "string"
+              },
+              {
+                "name": "streetAddress",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "City",
+                "type": "object",
+                "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                "fields": [
+                  {
+                    "name": "cityName",
+                    "type": "string"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "OrderItem",
+        "type": "array",
+        "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+        "fields": [
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "unitPrice",
+            "type": "float"
+          },
+          {
+            "name": "subtotal",
+            "type": "float"
+          }
+        ],
+        "children": [
+          {
+            "name": "Product",
+            "type": "object",
+            "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+            "fields": [
+              {
+                "name": "productId",
+                "type": "string"
+              },
+              {
+                "name": "productName",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              }
+            ],
+            "children": []
+          },
+          {
+            "name": "Discount",
+            "type": "object",
+            "schema_id": "discount-4f5a-6b7c-8d9e-0f1a",
+            "fields": [
+              {
+                "name": "discountPercent",
+                "type": "float"
+              },
+              {
+                "name": "discountCode",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "OrderItem",
+        "type": "array",
+        "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+        "fields": [
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "unitPrice",
+            "type": "float"
+          },
+          {
+            "name": "subtotal",
+            "type": "float"
+          }
+        ],
+        "children": [
+          {
+            "name": "Product",
+            "type": "object",
+            "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+            "fields": [
+              {
+                "name": "productId",
+                "type": "string"
+              },
+              {
+                "name": "productName",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Seller",
+                "type": "object",
+                "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+                "fields": [
+                  {
+                    "name": "sellerId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "sellerName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "isVerified",
+                    "type": "boolean"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "SellerRating",
+                    "type": "object",
+                    "schema_id": "sellerrating-1e2f-3a4b-5c6d-7e8f",
+                    "fields": [
+                      {
+                        "name": "averageRating",
+                        "type": "float"
+                      },
+                      {
+                        "name": "totalReviews",
+                        "type": "integer"
+                      },
+                      {
+                        "name": "returnRate",
+                        "type": "float"
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "book-root-aaaa-1111-bbbb-2222": {
+    "name": "Book",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "root": true,
+    "hierarchy": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "children": [
+        {
+          "name": "Author",
+          "type": "array",
+          "schema_id": "author-bbbb-2222-cccc-3333",
+          "children": [
+            {
+              "name": "Nationality",
+              "type": "object",
+              "schema_id": "nationality-cccc-3333-dddd-4444",
+              "children": []
+            },
+            {
+              "name": "Award",
+              "type": "array",
+              "schema_id": "award-dddd-4444-eeee-5555",
+              "children": [
+                {
+                  "name": "Organization",
+                  "type": "object",
+                  "schema_id": "organization-eeee-5555-ffff-6666",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Publisher",
+          "type": "object",
+          "schema_id": "publisher-ffff-6666-aaaa-7777",
+          "children": [
+            {
+              "name": "Country",
+              "type": "object",
+              "schema_id": "country-aaaa-7777-bbbb-8888",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Category",
+          "type": "object",
+          "schema_id": "category-bbbb-8888-cccc-9999",
+          "children": [
+            {
+              "name": "ParentCategory",
+              "type": "object",
+              "schema_id": "parentcategory-cccc-9999-dddd-aaaa",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Copy",
+          "type": "array",
+          "schema_id": "copy-dddd-aaaa-eeee-bbbb",
+          "children": [
+            {
+              "name": "LibraryBranch",
+              "type": "object",
+              "schema_id": "librarybranch-eeee-bbbb-ffff-cccc",
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-ffff-cccc-aaaa-dddd",
+                  "children": []
+                },
+                {
+                  "name": "Manager",
+                  "type": "object",
+                  "schema_id": "manager-aaaa-dddd-bbbb-eeee",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Shelf",
+              "type": "object",
+              "schema_id": "shelf-bbbb-eeee-cccc-ffff",
+              "children": [
+                {
+                  "name": "Section",
+                  "type": "object",
+                  "schema_id": "section-cccc-ffff-dddd-aaaa",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Loan",
+          "type": "array",
+          "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+          "children": [
+            {
+              "name": "Member",
+              "type": "object",
+              "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+              "children": [
+                {
+                  "name": "MembershipType",
+                  "type": "object",
+                  "schema_id": "membershiptype-ffff-cccc-aaaa-dddd-3333",
+                  "children": []
+                },
+                {
+                  "name": "University",
+                  "type": "object",
+                  "schema_id": "university-aaaa-dddd-bbbb-eeee-4444",
+                  "children": [
+                    {
+                      "name": "Department",
+                      "type": "object",
+                      "schema_id": "department-bbbb-eeee-cccc-ffff-5555",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Librarian",
+              "type": "object",
+              "schema_id": "librarian-cccc-ffff-dddd-aaaa-6666",
+              "children": [
+                {
+                  "name": "LibraryBranch",
+                  "type": "object",
+                  "schema_id": "librarybranch-eeee-bbbb-ffff-cccc",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reservation",
+          "type": "array",
+          "schema_id": "reservation-dddd-aaaa-eeee-bbbb-7777",
+          "children": [
+            {
+              "name": "Member",
+              "type": "object",
+              "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Review",
+          "type": "array",
+          "schema_id": "review-eeee-bbbb-ffff-cccc-8888",
+          "children": [
+            {
+              "name": "Reviewer",
+              "type": "object",
+              "schema_id": "reviewer-ffff-cccc-aaaa-dddd-9999",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Translation",
+          "type": "object",
+          "schema_id": "translation-aaaa-dddd-bbbb-eeee-aaaa",
+          "children": [
+            {
+              "name": "OriginalLanguage",
+              "type": "object",
+              "schema_id": "originallanguage-bbbb-eeee-cccc-ffff-bbbb",
+              "children": []
+            },
+            {
+              "name": "Translator",
+              "type": "object",
+              "schema_id": "translator-cccc-ffff-dddd-aaaa-cccc",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "author-bbbb-2222-cccc-3333": {
+    "name": "Author",
+    "schema_id": "author-bbbb-2222-cccc-3333",
+    "fields": [
+      {
+        "name": "authorName",
+        "type": "string"
+      },
+      {
+        "name": "birthYear",
+        "type": "integer"
+      }
+    ]
+  },
+  "nationality-cccc-3333-dddd-4444": {
+    "name": "Nationality",
+    "schema_id": "nationality-cccc-3333-dddd-4444",
+    "fields": [
+      {
+        "name": "countryName",
+        "type": "string"
+      }
+    ]
+  },
+  "award-dddd-4444-eeee-5555": {
+    "name": "Award",
+    "schema_id": "award-dddd-4444-eeee-5555",
+    "fields": [
+      {
+        "name": "awardName",
+        "type": "string"
+      },
+      {
+        "name": "year",
+        "type": "integer"
+      }
+    ]
+  },
+  "organization-eeee-5555-ffff-6666": {
+    "name": "Organization",
+    "schema_id": "organization-eeee-5555-ffff-6666",
+    "fields": [
+      {
+        "name": "organizationName",
+        "type": "string"
+      }
+    ]
+  },
+  "publisher-ffff-6666-aaaa-7777": {
+    "name": "Publisher",
+    "schema_id": "publisher-ffff-6666-aaaa-7777",
+    "fields": [
+      {
+        "name": "publisherName",
+        "type": "string"
+      }
+    ]
+  },
+  "country-aaaa-7777-bbbb-8888": {
+    "name": "Country",
+    "schema_id": "country-aaaa-7777-bbbb-8888",
+    "fields": [
+      {
+        "name": "countryName",
+        "type": "string"
+      }
+    ]
+  },
+  "category-bbbb-8888-cccc-9999": {
+    "name": "Category",
+    "schema_id": "category-bbbb-8888-cccc-9999",
+    "fields": [
+      {
+        "name": "categoryName",
+        "type": "string"
+      }
+    ]
+  },
+  "parentcategory-cccc-9999-dddd-aaaa": {
+    "name": "ParentCategory",
+    "schema_id": "parentcategory-cccc-9999-dddd-aaaa",
+    "fields": [
+      {
+        "name": "parentCategoryName",
+        "type": "string"
+      }
+    ]
+  },
+  "copy-dddd-aaaa-eeee-bbbb": {
+    "name": "Copy",
+    "schema_id": "copy-dddd-aaaa-eeee-bbbb",
+    "fields": [
+      {
+        "name": "copyId",
+        "type": "string"
+      },
+      {
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "librarybranch-eeee-bbbb-ffff-cccc": {
+    "name": "LibraryBranch",
+    "schema_id": "librarybranch-eeee-bbbb-ffff-cccc",
+    "fields": [
+      {
+        "name": "branchName",
+        "type": "string"
+      },
+      {
+        "name": "address",
+        "type": "string"
+      }
+    ]
+  },
+  "city-ffff-cccc-aaaa-dddd": {
+    "name": "City",
+    "schema_id": "city-ffff-cccc-aaaa-dddd",
+    "fields": [
+      {
+        "name": "cityName",
+        "type": "string"
+      }
+    ]
+  },
+  "manager-aaaa-dddd-bbbb-eeee": {
+    "name": "Manager",
+    "schema_id": "manager-aaaa-dddd-bbbb-eeee",
+    "fields": [
+      {
+        "name": "managerName",
+        "type": "string"
+      }
+    ]
+  },
+  "shelf-bbbb-eeee-cccc-ffff": {
+    "name": "Shelf",
+    "schema_id": "shelf-bbbb-eeee-cccc-ffff",
+    "fields": [
+      {
+        "name": "shelfNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "section-cccc-ffff-dddd-aaaa": {
+    "name": "Section",
+    "schema_id": "section-cccc-ffff-dddd-aaaa",
+    "fields": [
+      {
+        "name": "sectionName",
+        "type": "string"
+      }
+    ]
+  },
+  "loan-dddd-aaaa-eeee-bbbb-1111": {
+    "name": "Loan",
+    "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+    "fields": [
+      {
+        "name": "loanDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "returnDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "member-eeee-bbbb-ffff-cccc-2222": {
+    "name": "Member",
+    "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+    "fields": [
+      {
+        "name": "memberId",
+        "type": "string"
+      },
+      {
+        "name": "memberName",
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "type": "string"
+      }
+    ]
+  },
+  "membershiptype-ffff-cccc-aaaa-dddd-3333": {
+    "name": "MembershipType",
+    "schema_id": "membershiptype-ffff-cccc-aaaa-dddd-3333",
+    "fields": [
+      {
+        "name": "typeName",
+        "type": "string"
+      },
+      {
+        "name": "maxLoans",
+        "type": "integer"
+      }
+    ]
+  },
+  "university-aaaa-dddd-bbbb-eeee-4444": {
+    "name": "University",
+    "schema_id": "university-aaaa-dddd-bbbb-eeee-4444",
+    "fields": [
+      {
+        "name": "universityName",
+        "type": "string"
+      }
+    ]
+  },
+  "department-bbbb-eeee-cccc-ffff-5555": {
+    "name": "Department",
+    "schema_id": "department-bbbb-eeee-cccc-ffff-5555",
+    "fields": [
+      {
+        "name": "departmentName",
+        "type": "string"
+      }
+    ]
+  },
+  "librarian-cccc-ffff-dddd-aaaa-6666": {
+    "name": "Librarian",
+    "schema_id": "librarian-cccc-ffff-dddd-aaaa-6666",
+    "fields": [
+      {
+        "name": "librarianName",
+        "type": "string"
+      }
+    ]
+  },
+  "reservation-dddd-aaaa-eeee-bbbb-7777": {
+    "name": "Reservation",
+    "schema_id": "reservation-dddd-aaaa-eeee-bbbb-7777",
+    "fields": [
+      {
+        "name": "reservationDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "review-eeee-bbbb-ffff-cccc-8888": {
+    "name": "Review",
+    "schema_id": "review-eeee-bbbb-ffff-cccc-8888",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "reviewDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "reviewer-ffff-cccc-aaaa-dddd-9999": {
+    "name": "Reviewer",
+    "schema_id": "reviewer-ffff-cccc-aaaa-dddd-9999",
+    "fields": [
+      {
+        "name": "reviewerName",
+        "type": "string"
+      }
+    ]
+  },
+  "translation-aaaa-dddd-bbbb-eeee-aaaa": {
+    "name": "Translation",
+    "schema_id": "translation-aaaa-dddd-bbbb-eeee-aaaa",
+    "fields": [
+      {
+        "name": "translatedTitle",
+        "type": "string"
+      }
+    ]
+  },
+  "originallanguage-bbbb-eeee-cccc-ffff-bbbb": {
+    "name": "OriginalLanguage",
+    "schema_id": "originallanguage-bbbb-eeee-cccc-ffff-bbbb",
+    "fields": [
+      {
+        "name": "languageName",
+        "type": "string"
+      }
+    ]
+  },
+  "translator-cccc-ffff-dddd-aaaa-cccc": {
+    "name": "Translator",
+    "schema_id": "translator-cccc-ffff-dddd-aaaa-cccc",
+    "fields": [
+      {
+        "name": "translatorName",
+        "type": "string"
+      }
+    ]
+  }
+}

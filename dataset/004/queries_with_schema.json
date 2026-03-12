@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Appointments scheduled today",
+    "canonical_intents": [
+      "Find appointments where appointmentDate is today"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"appointmentDate\",\n      \"value\": {\n        \"currentDate\": {}\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Appointments with status confirmed",
+    "canonical_intents": [
+      "Find appointments where status equals \"confirmed\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"status\",\n      \"value\": \"confirmed\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Appointments for patients over 60",
+    "canonical_intents": [
+      "Find appointments where the patient's age is greater than 60"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Patient\": {\n      \"queryDsl\": {\n        \"gt\": {\n          \"field\": \"age\",\n          \"value\": 60\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Appointments with cardiologists",
+    "canonical_intents": [
+      "Find appointments where the doctor's specialty is cardiologist"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Doctor\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"specialty\",\n          \"value\": \"cardiologist\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Appointments at hospitals in Ankara",
+    "canonical_intents": [
+      "Find appointments at hospitals located in Ankara"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Doctor\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Hospital\": {\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"city\",\n              \"value\": \"Ankara\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

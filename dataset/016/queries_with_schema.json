@@ -1,0 +1,53 @@
+{
+  "query_001": {
+    "original_query": "Find properties for sale in \u00c7ankaya",
+    "canonical_intents": [
+      "Find properties where listingType is \"for sale\" and location.district.districtName is \"\u00c7ankaya\"",
+      "Find properties where listingType is \"for sale\" and location.neighborhood.neighborhoodName is \"\u00c7ankaya\"",
+      "Find properties where listingType is \"for sale\" and location.city.cityName is \"\u00c7ankaya\"",
+      "Find properties where listingType is \"for sale\" and location.province.provinceName is \"\u00c7ankaya\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Neighborhood\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"District\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"districtName\",\n                  \"value\": \"\u00c7ankaya\"\n                }\n              }\n            }\n          }\n        }\n      }\n    },\n    \"Listing\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"listingType\",\n          \"value\": \"sale\"\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Neighborhood\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"District\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"districtName\",\n                  \"value\": \"\u00c7ankaya\"\n                }\n              }\n            }\n          }\n        }\n      }\n    },\n    \"Listing\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"listingType\",\n          \"value\": \"sale\"\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Listing\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"listingType\",\n          \"value\": \"for sale\"\n        }\n      }\n    },\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Neighborhood\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"District\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"districtName\",\n                  \"value\": \"\u00c7ankaya\"\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Neighborhood\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"District\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"districtName\",\n                  \"value\": \"\u00c7ankaya\"\n                }\n              }\n            }\n          }\n        }\n      }\n    },\n    \"Listing\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"listingType\",\n          \"value\": \"sale\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show apartments with sea view and balcony",
+    "canonical_intents": [
+      "Find properties where propertyType is \"apartment\" and the Feature array contains both \"sea view\" and \"balcony\" in the featureName field"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"propertyType\",\n      \"value\": \"apartment\"\n    }\n  },\n  \"relations\": {\n    \"Unit\": {\n      \"relations\": {\n        \"Feature\": {\n          \"queryDsl\": {\n            \"must\": [\n              {\n                \"contains\": {\n                  \"field\": \"featureName\",\n                  \"value\": \"sea view\"\n                }\n              },\n              {\n                \"contains\": {\n                  \"field\": \"featureName\",\n                  \"value\": \"balcony\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Properties with price under 2 million lira",
+    "canonical_intents": [
+      "Find properties where price is less than 2000000"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"price\",\n      \"value\": 2000000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Find listings from certified real estate agents",
+    "canonical_intents": [
+      "Find all property listings where the associated real estate agent has at least one certification"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Listing\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Agent\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Certification\": {\n              \"queryDsl\": {\n                \"exists\": {\n                  \"relation\": \"Certification\",\n                  \"queryDsl\": {}\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show properties with approved building permits",
+    "canonical_intents": [
+      "Find properties that have building permits with status \"approved\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Building\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"BuildingPermit\": {\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"status\",\n              \"value\": \"approved\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

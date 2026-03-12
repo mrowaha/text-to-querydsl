@@ -1,0 +1,81 @@
+{
+  "99999999-aaaa-bbbb-cccc-999999999999": {
+    "name": "Appointment",
+    "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+    "root": true,
+    "hierarchy": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "children": [
+        {
+          "name": "Patient",
+          "type": "object",
+          "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+          "children": []
+        },
+        {
+          "name": "Doctor",
+          "type": "object",
+          "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+          "children": [
+            {
+              "name": "Hospital",
+              "type": "object",
+              "schema_id": "cccccccc-dddd-eeee-ffff-cccccccccccc",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "appointmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa": {
+    "name": "Patient",
+    "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+    "fields": [
+      {
+        "name": "age",
+        "type": "integer"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ]
+  },
+  "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb": {
+    "name": "Doctor",
+    "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+    "fields": [
+      {
+        "name": "specialty",
+        "type": "string"
+      }
+    ]
+  },
+  "cccccccc-dddd-eeee-ffff-cccccccccccc": {
+    "name": "Hospital",
+    "schema_id": "cccccccc-dddd-eeee-ffff-cccccccccccc",
+    "fields": [
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      }
+    ]
+  }
+}

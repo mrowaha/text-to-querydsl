@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Projects with status in progress",
+    "canonical_intents": [
+      "Find all projects where the status is \"in progress\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"status\",\n      \"value\": \"in progress\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Projects starting in January 2025",
+    "canonical_intents": [
+      "Find projects where the startDate is in January 2025"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"must\": [\n      {\n        \"gte\": {\n          \"field\": \"startDate\",\n          \"value\": \"2025-01-01T00:00:00.000Z\"\n        }\n      },\n      {\n        \"lt\": {\n          \"field\": \"startDate\",\n          \"value\": \"2025-02-01T00:00:00.000Z\"\n        }\n      }\n    ]\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Projects with budget over 100000 dollars",
+    "canonical_intents": [
+      "Find all projects where the budget is greater than 100000 dollars"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"budget\",\n      \"value\": 100000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Projects managed by Sarah Johnson",
+    "canonical_intents": [
+      "Find all projects where the project manager's name is Sarah Johnson"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"ProjectManager\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"managerName\",\n          \"value\": \"Sarah Johnson\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Projects assigned to Engineering team",
+    "canonical_intents": [
+      "Find projects where the associated team has teamName equal to \"Engineering\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Team\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"teamName\",\n          \"value\": \"Engineering\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

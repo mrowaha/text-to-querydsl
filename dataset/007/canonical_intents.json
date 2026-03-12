@@ -1,0 +1,18 @@
+{
+  "query_001": [
+    "Show me shipments where the shipment date is today",
+    "Show me shipments where the delivery date is today"
+  ],
+  "query_002": [
+    "Find all shipments where the status is \"delivered\""
+  ],
+  "query_003": [
+    "Find shipments where the address city is Istanbul"
+  ],
+  "query_004": [
+    "Find shipments where deliveryType is \"express\""
+  ],
+  "query_005": [
+    "Find shipments where the associated order has an order total greater than 500"
+  ]
+}

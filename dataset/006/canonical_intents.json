@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find products where the price is less than 50"
+  ],
+  "query_002": [
+    "Retrieve all products that belong to the Electronics category"
+  ],
+  "query_003": [
+    "Find products where the supplier's country is China"
+  ],
+  "query_004": [
+    "Find products where stockQuantity is less than 10"
+  ],
+  "query_005": [
+    "Find products that have reviews with ratings greater than 4"
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "query_001": {
+    "query": "Find all patients admitted in the last week",
+    "pruned_schema": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "fields": [],
+      "children": [
+        {
+          "name": "Admission",
+          "type": "array",
+          "schema_id": "admission-2222-3333-4444-5555",
+          "fields": [
+            {
+              "name": "admissionDate",
+              "type": "datetime"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Admission": {
+          "queryDsl": {
+            "gt": {
+              "field": "admissionDate",
+              "value": {
+                "subtract": [
+                  {
+                    "currentDate": {}
+                  },
+                  7
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show patients diagnosed with diabetes",
+    "pruned_schema": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "fields": [],
+      "children": [
+        {
+          "name": "Diagnosis",
+          "type": "array",
+          "schema_id": "diagnosis-9999-aaaa-bbbb-cccc",
+          "fields": [],
+          "children": [
+            {
+              "name": "Disease",
+              "type": "object",
+              "schema_id": "disease-aaaa-bbbb-cccc-dddd",
+              "fields": [
+                {
+                  "name": "diseaseName",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Diagnosis": {
+          "queryDsl": {},
+          "relations": {
+            "Disease": {
+              "queryDsl": {
+                "eq": {
+                  "field": "diseaseName",
+                  "value": "diabetes"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Find all surgeries performed by Dr. Mehmet",
+    "pruned_schema": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "fields": [],
+      "children": [
+        {
+          "name": "Surgery",
+          "type": "array",
+          "schema_id": "surgery-dddd-eeee-ffff-1111",
+          "fields": [],
+          "children": [
+            {
+              "name": "Surgeon",
+              "type": "object",
+              "schema_id": "surgeon-eeee-ffff-1111-2222",
+              "fields": [
+                {
+                  "name": "surgeonName",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Surgery": {
+          "queryDsl": {},
+          "relations": {
+            "Surgeon": {
+              "queryDsl": {
+                "eq": {
+                  "field": "surgeonName",
+                  "value": "Dr. Mehmet"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Patients with prescriptions for antibiotics",
+    "pruned_schema": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "fields": [],
+      "children": [
+        {
+          "name": "Prescription",
+          "type": "array",
+          "schema_id": "prescription-bbbb-cccc-dddd-eeee",
+          "fields": [],
+          "children": [
+            {
+              "name": "Medication",
+              "type": "object",
+              "schema_id": "medication-cccc-dddd-eeee-ffff",
+              "fields": [
+                {
+                  "name": "activeIngredient",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Prescription": {
+          "queryDsl": {},
+          "relations": {
+            "Medication": {
+              "queryDsl": {
+                "containsIgnoreCase": {
+                  "field": "activeIngredient",
+                  "value": "antibiotic"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show emergency admissions from Ankara",
+    "pruned_schema": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "fields": [],
+      "children": [
+        {
+          "name": "Admission",
+          "type": "array",
+          "schema_id": "admission-2222-3333-4444-5555",
+          "fields": [
+            {
+              "name": "admissionType",
+              "type": "string"
+            }
+          ],
+          "children": [
+            {
+              "name": "Department",
+              "type": "object",
+              "schema_id": "department-3333-4444-5555-6666",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Hospital",
+                  "type": "object",
+                  "schema_id": "hospital-4444-5555-6666-7777",
+                  "fields": [],
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "object",
+                      "schema_id": "city-5555-6666-7777-8888",
+                      "fields": [
+                        {
+                          "name": "cityName",
+                          "type": "string"
+                        }
+                      ],
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Admission": {
+          "queryDsl": {
+            "eq": {
+              "field": "admissionType",
+              "value": "emergency"
+            }
+          },
+          "relations": {
+            "Department": {
+              "queryDsl": {},
+              "relations": {
+                "Hospital": {
+                  "queryDsl": {},
+                  "relations": {
+                    "City": {
+                      "queryDsl": {
+                        "eq": {
+                          "field": "cityName",
+                          "value": "Ankara"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "55555555-aaaa-bbbb-cccc-555555555555": {
+    "name": "Enrollment",
+    "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+    "root": true,
+    "hierarchy": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "children": [
+        {
+          "name": "Student",
+          "type": "object",
+          "schema_id": "66666666-aaaa-bbbb-cccc-666666666666",
+          "children": []
+        },
+        {
+          "name": "Course",
+          "type": "object",
+          "schema_id": "77777777-aaaa-bbbb-cccc-777777777777",
+          "children": [
+            {
+              "name": "Instructor",
+              "type": "object",
+              "schema_id": "88888888-aaaa-bbbb-cccc-888888888888",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "semester",
+        "type": "string"
+      },
+      {
+        "name": "grade",
+        "type": "string"
+      }
+    ]
+  },
+  "66666666-aaaa-bbbb-cccc-666666666666": {
+    "name": "Student",
+    "schema_id": "66666666-aaaa-bbbb-cccc-666666666666",
+    "fields": [
+      {
+        "name": "studentId",
+        "type": "string"
+      },
+      {
+        "name": "major",
+        "type": "string"
+      }
+    ]
+  },
+  "77777777-aaaa-bbbb-cccc-777777777777": {
+    "name": "Course",
+    "schema_id": "77777777-aaaa-bbbb-cccc-777777777777",
+    "fields": [
+      {
+        "name": "courseCode",
+        "type": "string"
+      },
+      {
+        "name": "credits",
+        "type": "integer"
+      }
+    ]
+  },
+  "88888888-aaaa-bbbb-cccc-888888888888": {
+    "name": "Instructor",
+    "schema_id": "88888888-aaaa-bbbb-cccc-888888888888",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "department",
+        "type": "string"
+      }
+    ]
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "order-root-1a2b-3c4d-5e6f-7a8b": {
+    "name": "Order",
+    "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+    "root": true,
+    "hierarchy": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "customer-2b3c-4d5e-6f7a-8b9c",
+          "children": [
+            {
+              "name": "Address",
+              "type": "array",
+              "schema_id": "address-3c4d-5e6f-7a8b-9c0d",
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "PaymentMethod",
+              "type": "array",
+              "schema_id": "paymentmethod-6f7a-8b9c-0d1e-2f3a",
+              "children": [
+                {
+                  "name": "Bank",
+                  "type": "object",
+                  "schema_id": "bank-7a8b-9c0d-1e2f-3a4b",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+              "children": [
+                {
+                  "name": "Seller",
+                  "type": "object",
+                  "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+                  "children": [
+                    {
+                      "name": "SellerRating",
+                      "type": "object",
+                      "schema_id": "sellerrating-1e2f-3a4b-5c6d-7e8f",
+                      "children": []
+                    },
+                    {
+                      "name": "Warehouse",
+                      "type": "array",
+                      "schema_id": "warehouse-2f3a-4b5c-6d7e-8f9a",
+                      "children": [
+                        {
+                          "name": "Location",
+                          "type": "object",
+                          "schema_id": "location-3a4b-5c6d-7e8f-9a0b",
+                          "children": [
+                            {
+                              "name": "City",
+                              "type": "object",
+                              "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                              "children": [
+                                {
+                                  "name": "Country",
+                                  "type": "object",
+                                  "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "BusinessLicense",
+                      "type": "object",
+                      "schema_id": "businesslicense-4b5c-6d7e-8f9a-0b1c",
+                      "children": [
+                        {
+                          "name": "IssuingAuthority",
+                          "type": "object",
+                          "schema_id": "issuingauthority-5c6d-7e8f-9a0b-1c2d",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Category",
+                  "type": "object",
+                  "schema_id": "category-6d7e-8f9a-0b1c-2d3e",
+                  "children": [
+                    {
+                      "name": "ParentCategory",
+                      "type": "object",
+                      "schema_id": "parentcategory-7e8f-9a0b-1c2d-3e4f",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Brand",
+                  "type": "object",
+                  "schema_id": "brand-8f9a-0b1c-2d3e-4f5a",
+                  "children": [
+                    {
+                      "name": "Manufacturer",
+                      "type": "object",
+                      "schema_id": "manufacturer-9a0b-1c2d-3e4f-5a6b",
+                      "children": [
+                        {
+                          "name": "Country",
+                          "type": "object",
+                          "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Review",
+                  "type": "array",
+                  "schema_id": "review-0b1c-2d3e-4f5a-6b7c",
+                  "children": [
+                    {
+                      "name": "Reviewer",
+                      "type": "object",
+                      "schema_id": "reviewer-1c2d-3e4f-5a6b-7c8d",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Warranty",
+                  "type": "object",
+                  "schema_id": "warranty-2d3e-4f5a-6b7c-8d9e",
+                  "children": [
+                    {
+                      "name": "ServiceCenter",
+                      "type": "array",
+                      "schema_id": "servicecenter-3e4f-5a6b-7c8d-9e0f",
+                      "children": [
+                        {
+                          "name": "Location",
+                          "type": "object",
+                          "schema_id": "location-3a4b-5c6d-7e8f-9a0b",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Discount",
+              "type": "object",
+              "schema_id": "discount-4f5a-6b7c-8d9e-0f1a",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Shipment",
+          "type": "object",
+          "schema_id": "shipment-5a6b-7c8d-9e0f-1a2b",
+          "children": [
+            {
+              "name": "Carrier",
+              "type": "object",
+              "schema_id": "carrier-6b7c-8d9e-0f1a-2b3c",
+              "children": [
+                {
+                  "name": "Country",
+                  "type": "object",
+                  "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "ShippingAddress",
+              "type": "object",
+              "schema_id": "shippingaddress-7c8d-9e0f-1a2b-3c4d",
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "CustomsClearance",
+              "type": "object",
+              "schema_id": "customsclearance-8d9e-0f1a-2b3c-4d5e",
+              "children": [
+                {
+                  "name": "CustomsOffice",
+                  "type": "object",
+                  "schema_id": "customsoffice-9e0f-1a2b-3c4d-5e6f",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Payment",
+          "type": "object",
+          "schema_id": "payment-0f1a-2b3c-4d5e-6f7a",
+          "children": [
+            {
+              "name": "PaymentGateway",
+              "type": "object",
+              "schema_id": "paymentgateway-1a2b-3c4d-5e6f-7a8b",
+              "children": [
+                {
+                  "name": "Provider",
+                  "type": "object",
+                  "schema_id": "provider-2b3c-4d5e-6f7a-8b9c",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Transaction",
+              "type": "object",
+              "schema_id": "transaction-3c4d-5e6f-7a8b-9c0d",
+              "children": [
+                {
+                  "name": "Bank",
+                  "type": "object",
+                  "schema_id": "bank-7a8b-9c0d-1e2f-3a4b",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Refund",
+          "type": "array",
+          "schema_id": "refund-4d5e-6f7a-8b9c-0d1e",
+          "children": [
+            {
+              "name": "Reason",
+              "type": "object",
+              "schema_id": "reason-5e6f-7a8b-9c0d-1e2f",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Insurance",
+          "type": "object",
+          "schema_id": "insurance-6f7a-8b9c-0d1e-2f3a",
+          "children": [
+            {
+              "name": "InsuranceCompany",
+              "type": "object",
+              "schema_id": "insurancecompany-7a8b-9c0d-1e2f-3a4b",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "string"
+      },
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "customer-2b3c-4d5e-6f7a-8b9c": {
+    "name": "Customer",
+    "schema_id": "customer-2b3c-4d5e-6f7a-8b9c",
+    "fields": [
+      {
+        "name": "customerId",
+        "type": "string"
+      },
+      {
+        "name": "customerName",
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "type": "string"
+      }
+    ]
+  },
+  "address-3c4d-5e6f-7a8b-9c0d": {
+    "name": "Address",
+    "schema_id": "address-3c4d-5e6f-7a8b-9c0d",
+    "fields": [
+      {
+        "name": "streetAddress",
+        "type": "string"
+      },
+      {
+        "name": "postalCode",
+        "type": "string"
+      },
+      {
+        "name": "addressType",
+        "type": "string"
+      }
+    ]
+  },
+  "city-4d5e-6f7a-8b9c-0d1e": {
+    "name": "City",
+    "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+    "fields": [
+      {
+        "name": "cityName",
+        "type": "string"
+      }
+    ]
+  },
+  "country-5e6f-7a8b-9c0d-1e2f": {
+    "name": "Country",
+    "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+    "fields": [
+      {
+        "name": "countryName",
+        "type": "string"
+      },
+      {
+        "name": "countryCode",
+        "type": "string"
+      }
+    ]
+  },
+  "paymentmethod-6f7a-8b9c-0d1e-2f3a": {
+    "name": "PaymentMethod",
+    "schema_id": "paymentmethod-6f7a-8b9c-0d1e-2f3a",
+    "fields": [
+      {
+        "name": "methodType",
+        "type": "string"
+      },
+      {
+        "name": "lastFourDigits",
+        "type": "string"
+      }
+    ]
+  },
+  "bank-7a8b-9c0d-1e2f-3a4b": {
+    "name": "Bank",
+    "schema_id": "bank-7a8b-9c0d-1e2f-3a4b",
+    "fields": [
+      {
+        "name": "bankName",
+        "type": "string"
+      },
+      {
+        "name": "swiftCode",
+        "type": "string"
+      }
+    ]
+  },
+  "orderitem-8b9c-0d1e-2f3a-4b5c": {
+    "name": "OrderItem",
+    "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+    "fields": [
+      {
+        "name": "quantity",
+        "type": "integer"
+      },
+      {
+        "name": "unitPrice",
+        "type": "float"
+      },
+      {
+        "name": "subtotal",
+        "type": "float"
+      }
+    ]
+  },
+  "product-9c0d-1e2f-3a4b-5c6d": {
+    "name": "Product",
+    "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+    "fields": [
+      {
+        "name": "productId",
+        "type": "string"
+      },
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "sku",
+        "type": "string"
+      }
+    ]
+  },
+  "seller-0d1e-2f3a-4b5c-6d7e": {
+    "name": "Seller",
+    "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+    "fields": [
+      {
+        "name": "sellerId",
+        "type": "string"
+      },
+      {
+        "name": "sellerName",
+        "type": "string"
+      },
+      {
+        "name": "isVerified",
+        "type": "boolean"
+      }
+    ]
+  },
+  "sellerrating-1e2f-3a4b-5c6d-7e8f": {
+    "name": "SellerRating",
+    "schema_id": "sellerrating-1e2f-3a4b-5c6d-7e8f",
+    "fields": [
+      {
+        "name": "averageRating",
+        "type": "float"
+      },
+      {
+        "name": "totalReviews",
+        "type": "integer"
+      },
+      {
+        "name": "returnRate",
+        "type": "float"
+      }
+    ]
+  },
+  "warehouse-2f3a-4b5c-6d7e-8f9a": {
+    "name": "Warehouse",
+    "schema_id": "warehouse-2f3a-4b5c-6d7e-8f9a",
+    "fields": [
+      {
+        "name": "warehouseId",
+        "type": "string"
+      },
+      {
+        "name": "warehouseName",
+        "type": "string"
+      }
+    ]
+  },
+  "location-3a4b-5c6d-7e8f-9a0b": {
+    "name": "Location",
+    "schema_id": "location-3a4b-5c6d-7e8f-9a0b",
+    "fields": [
+      {
+        "name": "address",
+        "type": "string"
+      }
+    ]
+  },
+  "businesslicense-4b5c-6d7e-8f9a-0b1c": {
+    "name": "BusinessLicense",
+    "schema_id": "businesslicense-4b5c-6d7e-8f9a-0b1c",
+    "fields": [
+      {
+        "name": "licenseNumber",
+        "type": "string"
+      },
+      {
+        "name": "expiryDate",
+        "type": "date"
+      }
+    ]
+  },
+  "issuingauthority-5c6d-7e8f-9a0b-1c2d": {
+    "name": "IssuingAuthority",
+    "schema_id": "issuingauthority-5c6d-7e8f-9a0b-1c2d",
+    "fields": [
+      {
+        "name": "authorityName",
+        "type": "string"
+      }
+    ]
+  },
+  "category-6d7e-8f9a-0b1c-2d3e": {
+    "name": "Category",
+    "schema_id": "category-6d7e-8f9a-0b1c-2d3e",
+    "fields": [
+      {
+        "name": "categoryName",
+        "type": "string"
+      }
+    ]
+  },
+  "parentcategory-7e8f-9a0b-1c2d-3e4f": {
+    "name": "ParentCategory",
+    "schema_id": "parentcategory-7e8f-9a0b-1c2d-3e4f",
+    "fields": [
+      {
+        "name": "parentCategoryName",
+        "type": "string"
+      }
+    ]
+  },
+  "brand-8f9a-0b1c-2d3e-4f5a": {
+    "name": "Brand",
+    "schema_id": "brand-8f9a-0b1c-2d3e-4f5a",
+    "fields": [
+      {
+        "name": "brandName",
+        "type": "string"
+      }
+    ]
+  },
+  "manufacturer-9a0b-1c2d-3e4f-5a6b": {
+    "name": "Manufacturer",
+    "schema_id": "manufacturer-9a0b-1c2d-3e4f-5a6b",
+    "fields": [
+      {
+        "name": "manufacturerName",
+        "type": "string"
+      }
+    ]
+  },
+  "review-0b1c-2d3e-4f5a-6b7c": {
+    "name": "Review",
+    "schema_id": "review-0b1c-2d3e-4f5a-6b7c",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "reviewDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "reviewer-1c2d-3e4f-5a6b-7c8d": {
+    "name": "Reviewer",
+    "schema_id": "reviewer-1c2d-3e4f-5a6b-7c8d",
+    "fields": [
+      {
+        "name": "reviewerName",
+        "type": "string"
+      }
+    ]
+  },
+  "warranty-2d3e-4f5a-6b7c-8d9e": {
+    "name": "Warranty",
+    "schema_id": "warranty-2d3e-4f5a-6b7c-8d9e",
+    "fields": [
+      {
+        "name": "warrantyPeriod",
+        "type": "integer"
+      },
+      {
+        "name": "warrantyType",
+        "type": "string"
+      }
+    ]
+  },
+  "servicecenter-3e4f-5a6b-7c8d-9e0f": {
+    "name": "ServiceCenter",
+    "schema_id": "servicecenter-3e4f-5a6b-7c8d-9e0f",
+    "fields": [
+      {
+        "name": "centerName",
+        "type": "string"
+      },
+      {
+        "name": "isAuthorized",
+        "type": "boolean"
+      }
+    ]
+  },
+  "discount-4f5a-6b7c-8d9e-0f1a": {
+    "name": "Discount",
+    "schema_id": "discount-4f5a-6b7c-8d9e-0f1a",
+    "fields": [
+      {
+        "name": "discountPercent",
+        "type": "float"
+      },
+      {
+        "name": "discountCode",
+        "type": "string"
+      }
+    ]
+  },
+  "shipment-5a6b-7c8d-9e0f-1a2b": {
+    "name": "Shipment",
+    "schema_id": "shipment-5a6b-7c8d-9e0f-1a2b",
+    "fields": [
+      {
+        "name": "trackingNumber",
+        "type": "string"
+      },
+      {
+        "name": "shipmentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deliveryType",
+        "type": "string"
+      }
+    ]
+  },
+  "carrier-6b7c-8d9e-0f1a-2b3c": {
+    "name": "Carrier",
+    "schema_id": "carrier-6b7c-8d9e-0f1a-2b3c",
+    "fields": [
+      {
+        "name": "carrierName",
+        "type": "string"
+      }
+    ]
+  },
+  "shippingaddress-7c8d-9e0f-1a2b-3c4d": {
+    "name": "ShippingAddress",
+    "schema_id": "shippingaddress-7c8d-9e0f-1a2b-3c4d",
+    "fields": [
+      {
+        "name": "recipientName",
+        "type": "string"
+      },
+      {
+        "name": "streetAddress",
+        "type": "string"
+      }
+    ]
+  },
+  "customsclearance-8d9e-0f1a-2b3c-4d5e": {
+    "name": "CustomsClearance",
+    "schema_id": "customsclearance-8d9e-0f1a-2b3c-4d5e",
+    "fields": [
+      {
+        "name": "clearanceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "customsoffice-9e0f-1a2b-3c4d-5e6f": {
+    "name": "CustomsOffice",
+    "schema_id": "customsoffice-9e0f-1a2b-3c4d-5e6f",
+    "fields": [
+      {
+        "name": "officeName",
+        "type": "string"
+      }
+    ]
+  },
+  "payment-0f1a-2b3c-4d5e-6f7a": {
+    "name": "Payment",
+    "schema_id": "payment-0f1a-2b3c-4d5e-6f7a",
+    "fields": [
+      {
+        "name": "paymentDate",
+        "type": "datetime"
+      },
+      {
+        "name": "amount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "paymentgateway-1a2b-3c4d-5e6f-7a8b": {
+    "name": "PaymentGateway",
+    "schema_id": "paymentgateway-1a2b-3c4d-5e6f-7a8b",
+    "fields": [
+      {
+        "name": "gatewayName",
+        "type": "string"
+      }
+    ]
+  },
+  "provider-2b3c-4d5e-6f7a-8b9c": {
+    "name": "Provider",
+    "schema_id": "provider-2b3c-4d5e-6f7a-8b9c",
+    "fields": [
+      {
+        "name": "providerName",
+        "type": "string"
+      }
+    ]
+  },
+  "transaction-3c4d-5e6f-7a8b-9c0d": {
+    "name": "Transaction",
+    "schema_id": "transaction-3c4d-5e6f-7a8b-9c0d",
+    "fields": [
+      {
+        "name": "transactionId",
+        "type": "string"
+      },
+      {
+        "name": "transactionDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "refund-4d5e-6f7a-8b9c-0d1e": {
+    "name": "Refund",
+    "schema_id": "refund-4d5e-6f7a-8b9c-0d1e",
+    "fields": [
+      {
+        "name": "refundAmount",
+        "type": "float"
+      },
+      {
+        "name": "refundDate",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "reason-5e6f-7a8b-9c0d-1e2f": {
+    "name": "Reason",
+    "schema_id": "reason-5e6f-7a8b-9c0d-1e2f",
+    "fields": [
+      {
+        "name": "reasonText",
+        "type": "string"
+      }
+    ]
+  },
+  "insurance-6f7a-8b9c-0d1e-2f3a": {
+    "name": "Insurance",
+    "schema_id": "insurance-6f7a-8b9c-0d1e-2f3a",
+    "fields": [
+      {
+        "name": "policyNumber",
+        "type": "string"
+      },
+      {
+        "name": "coverageAmount",
+        "type": "float"
+      }
+    ]
+  },
+  "insurancecompany-7a8b-9c0d-1e2f-3a4b": {
+    "name": "InsuranceCompany",
+    "schema_id": "insurancecompany-7a8b-9c0d-1e2f-3a4b",
+    "fields": [
+      {
+        "name": "companyName",
+        "type": "string"
+      }
+    ]
+  }
+}

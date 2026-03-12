@@ -1,0 +1,49 @@
+{
+  "query_001": {
+    "original_query": "Employees in Engineering department",
+    "canonical_intents": [
+      "Get employees where department.departmentName equals \"Engineering\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Department\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"departmentName\",\n          \"value\": \"Engineering\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Employees hired in 2024",
+    "canonical_intents": [
+      "Find all employees with hire dates in the year 2024"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"between\": {\n      \"field\": \"hireDate\",\n      \"value\": [\"2024-01-01\", \"2024-12-31\"]\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Employees with salary over 100000",
+    "canonical_intents": [
+      "Find all employees with salary greater than 100000"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"salary\",\n      \"value\": 100000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Employees working in Ankara office",
+    "canonical_intents": [
+      "Find employees where the workLocation field contains \"Ankara\"",
+      "Find employees whose associated Office has city field equal to \"Ankara\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Office\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"city\",\n          \"value\": \"Ankara\"\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Office\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"city\",\n          \"value\": \"Ankara\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Employees with performance rating excellent",
+    "canonical_intents": [
+      "Find all employees where performanceRating equals \"excellent\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"performanceRating\",\n      \"value\": \"excellent\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  }
+}

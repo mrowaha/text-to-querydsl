@@ -1,0 +1,22 @@
+{
+  "query_001": [
+    ""
+  ],
+  "query_002": [
+    "Show orders where the shipping address is in Germany",
+    "Show orders where the customer's country is Germany"
+  ],
+  "query_003": [
+    "Show me orders with high total amount",
+    "Show me orders containing expensive products",
+    "Show me orders with high-value order items (quantity \u00d7 price)"
+  ],
+  "query_004": [
+    "Find orders that contain products in the electronics category"
+  ],
+  "query_005": [
+    "Show me orders with high total amounts",
+    "Show me orders with many items",
+    "Show me orders containing expensive products"
+  ]
+}

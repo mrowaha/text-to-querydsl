@@ -1,0 +1,20 @@
+{
+  "query_001": [
+    "Find all orders where the customer's city is Istanbul"
+  ],
+  "query_002": [
+    "Retrieve products whose seller operates warehouses located in a country different from the buyer's country",
+    "Retrieve products sold by sellers whose warehouse country is not the platform's domestic country",
+    "Retrieve products whose manufacturer country is different from the seller's operating country",
+    "Retrieve products whose manufacturer is located in a country different from the platform's domestic country"
+  ],
+  "query_003": [
+    "Find orders where the shipment delivery type is \"express\" and the shipping address city is \"Ankara\""
+  ],
+  "query_004": [
+    "Find products that have discounts greater than 30 percent"
+  ],
+  "query_005": [
+    "Find all sellers with average rating greater than 4.5"
+  ]
+}

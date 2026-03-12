@@ -1,0 +1,173 @@
+{
+  "query_001": {
+    "query": "Appointments scheduled today",
+    "pruned_schema": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "fields": [
+        {
+          "name": "appointmentDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "appointmentDate",
+          "value": {
+            "currentDate": {}
+          }
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Appointments with status confirmed",
+    "pruned_schema": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "confirmed"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Appointments for patients over 60",
+    "pruned_schema": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "fields": [],
+      "children": [
+        {
+          "name": "Patient",
+          "type": "object",
+          "schema_id": "aaaaaaaa-bbbb-cccc-dddd-aaaaaaaaaaaa",
+          "fields": [
+            {
+              "name": "age",
+              "type": "integer"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Patient": {
+          "queryDsl": {
+            "gt": {
+              "field": "age",
+              "value": 60
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Appointments with cardiologists",
+    "pruned_schema": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "fields": [],
+      "children": [
+        {
+          "name": "Doctor",
+          "type": "object",
+          "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+          "fields": [
+            {
+              "name": "specialty",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Doctor": {
+          "queryDsl": {
+            "eq": {
+              "field": "specialty",
+              "value": "cardiology"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Appointments at hospitals in Ankara",
+    "pruned_schema": {
+      "name": "Appointment",
+      "type": "object",
+      "schema_id": "99999999-aaaa-bbbb-cccc-999999999999",
+      "fields": [],
+      "children": [
+        {
+          "name": "Doctor",
+          "type": "object",
+          "schema_id": "bbbbbbbb-cccc-dddd-eeee-bbbbbbbbbbbb",
+          "fields": [],
+          "children": [
+            {
+              "name": "Hospital",
+              "type": "object",
+              "schema_id": "cccccccc-dddd-eeee-ffff-cccccccccccc",
+              "fields": [
+                {
+                  "name": "city",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Doctor": {
+          "queryDsl": {},
+          "relations": {
+            "Hospital": {
+              "queryDsl": {
+                "eq": {
+                  "field": "city",
+                  "value": "Ankara"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "query_001": {
+    "query": "Employees in Engineering department",
+    "pruned_schema": {
+      "name": "Employee",
+      "type": "object",
+      "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Department",
+          "type": "object",
+          "schema_id": "dddd2222-eeee-3333-ffff-444455556666",
+          "fields": [
+            {
+              "name": "departmentName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Department": {
+          "queryDsl": {
+            "eq": {
+              "field": "departmentName",
+              "value": "Engineering"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Employees hired in 2024",
+    "pruned_schema": {
+      "name": "Employee",
+      "type": "object",
+      "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+      "fields": [
+        {
+          "name": "hireDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "between": {
+          "field": "hireDate",
+          "value": [
+            "2024-01-01T00:00:00Z",
+            "2024-12-31T23:59:59Z"
+          ]
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Employees with salary over 100000",
+    "pruned_schema": {
+      "name": "Employee",
+      "type": "object",
+      "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+      "fields": [
+        {
+          "name": "salary",
+          "type": "float"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "salary",
+          "value": 100000
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Employees working in Ankara office",
+    "pruned_schema": {
+      "name": "Employee",
+      "type": "object",
+      "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Office",
+          "type": "object",
+          "schema_id": "eeee3333-ffff-4444-aaaa-555566667777",
+          "fields": [
+            {
+              "name": "city",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Office": {
+          "queryDsl": {
+            "eq": {
+              "field": "city",
+              "value": "Ankara"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Employees with performance rating excellent",
+    "pruned_schema": {
+      "name": "Employee",
+      "type": "object",
+      "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+      "fields": [
+        {
+          "name": "performanceRating",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "performanceRating",
+          "value": "excellent"
+        }
+      },
+      "relations": {}
+    }
+  }
+}

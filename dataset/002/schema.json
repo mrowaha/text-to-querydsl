@@ -1,0 +1,81 @@
+{
+  "11111111-aaaa-bbbb-cccc-111111111111": {
+    "name": "Review",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "root": true,
+    "hierarchy": {
+      "name": "Review",
+      "type": "object",
+      "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+      "children": [
+        {
+          "name": "Product",
+          "type": "object",
+          "schema_id": "22222222-aaaa-bbbb-cccc-222222222222",
+          "children": [
+            {
+              "name": "Vendor",
+              "type": "object",
+              "schema_id": "33333333-aaaa-bbbb-cccc-333333333333",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "44444444-aaaa-bbbb-cccc-444444444444",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ]
+  },
+  "22222222-aaaa-bbbb-cccc-222222222222": {
+    "name": "Product",
+    "schema_id": "22222222-aaaa-bbbb-cccc-222222222222",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "category",
+        "type": "string"
+      }
+    ]
+  },
+  "33333333-aaaa-bbbb-cccc-333333333333": {
+    "name": "Vendor",
+    "schema_id": "33333333-aaaa-bbbb-cccc-333333333333",
+    "fields": [
+      {
+        "name": "vendorName",
+        "type": "string"
+      }
+    ]
+  },
+  "44444444-aaaa-bbbb-cccc-444444444444": {
+    "name": "Customer",
+    "schema_id": "44444444-aaaa-bbbb-cccc-444444444444",
+    "fields": [
+      {
+        "name": "email",
+        "type": "string"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Inventory items with stock below 20",
+    "canonical_intents": [
+      "Find inventory items where stock quantity is less than 20"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"lt\": {\n      \"field\": \"stockQuantity\",\n      \"value\": 20\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Inventory items in warehouse A",
+    "canonical_intents": [
+      "Retrieve all inventory items where the associated warehouse name is \"A\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Warehouse\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"warehouseName\",\n          \"value\": \"A\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Inventory items expiring within 30 days",
+    "canonical_intents": [
+      "Find all inventory items where the expiry date is within the next 30 days"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"must\": [\n      {\n        \"between\": {\n          \"field\": \"expiryDate\",\n          \"value\": [\n            {\n              \"currentDate\": {}\n            },\n            {\n              \"add\": [\n                {\n                  \"currentDate\": {}\n                },\n                30\n              ]\n            }\n          ]\n        }\n      }\n    ]\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Inventory items from supplier XYZ",
+    "canonical_intents": [
+      "Retrieve inventory items where the supplier name is \"XYZ\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Supplier\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"supplierName\",\n          \"value\": \"XYZ\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Inventory items added last week",
+    "canonical_intents": [
+      "Find inventory items where addedDate is within the last 7 days"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"must\": [\n      {\n        \"between\": {\n          \"field\": \"addedDate\",\n          \"value\": [\n            {\n              \"subtract\": [\n                {\n                  \"currentDate\": {}\n                },\n                7\n              ]\n            },\n            {\n              \"currentDate\": {}\n            }\n          ]\n        }\n      }\n    ]\n  },\n  \"relations\": {}\n}"
+    ]
+  }
+}

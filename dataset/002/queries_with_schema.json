@@ -1,0 +1,55 @@
+{
+  "query_001": {
+    "original_query": "Show all reviews with rating 5",
+    "canonical_intents": [
+      "Retrieve all reviews where rating equals 5"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"rating\",\n      \"value\": 5\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Reviews written in the last 30 days",
+    "canonical_intents": [
+      "Find reviews where the createdAt date is within the last 30 days"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gte\": {\n      \"field\": \"createdAt\",\n      \"value\": {\n        \"subtract\": [\n          {\n            \"currentDate\": {}\n          },\n          {\n            \"days\": 30\n          }\n        ]\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Reviews that mention good quality",
+    "canonical_intents": [
+      "Find reviews where the comment contains the phrase \"good quality\"",
+      "Find reviews where the comment contains quality-related terms such as \"good quality\", \"excellent quality\", or \"high quality\"",
+      "Find reviews with high ratings (e.g., rating >= 4) that mention quality in the comment",
+      "Find recent reviews (based on createdAt) that mention quality in the comment",
+      "Find reviews mentioning quality in the comment with specific rating thresholds (e.g., rating = 5)"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"containsIgnoreCase\": {\n      \"field\": \"comment\",\n      \"value\": \"good quality\"\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {\n    \"should\": [\n      {\n        \"containsIgnoreCase\": {\n          \"field\": \"comment\",\n          \"value\": \"good quality\"\n        }\n      },\n      {\n        \"containsIgnoreCase\": {\n          \"field\": \"comment\",\n          \"value\": \"quality is good\"\n        }\n      },\n      {\n        \"containsIgnoreCase\": {\n          \"field\": \"comment\",\n          \"value\": \"great quality\"\n        }\n      },\n      {\n        \"containsIgnoreCase\": {\n          \"field\": \"comment\",\n          \"value\": \"excellent quality\"\n        }\n      },\n      {\n        \"containsIgnoreCase\": {\n          \"field\": \"comment\",\n          \"value\": \"high quality\"\n        }\n      }\n    ]\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"containsIgnoreCase\": {\n      \"field\": \"comment\",\n      \"value\": \"good quality\"\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"contains\": {\n      \"field\": \"comment\",\n      \"value\": \"good quality\"\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"contains\": {\n      \"field\": \"comment\",\n      \"value\": \"good quality\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Reviews for electronics products",
+    "canonical_intents": [
+      "Get reviews for products in the electronics category"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Product\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"category\",\n          \"value\": \"electronics\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Reviews written by customers with a Gmail email",
+    "canonical_intents": [
+      "Find reviews where the associated customer's email contains \"gmail.com\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {\n        \"containsIgnoreCase\": {\n          \"field\": \"email\",\n          \"value\": \"gmail\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

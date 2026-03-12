@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find films where productionStatus is \"in production\" and Production.startDate is in the year 2025"
+  ],
+  "query_002": [
+    "Show films where the director's nationality is Turkish"
+  ],
+  "query_003": [
+    "Find films where the total budget is greater than 10,000,000 dollars"
+  ],
+  "query_004": [
+    "Find films that have actors with awards"
+  ],
+  "query_005": [
+    "Find films with shooting locations in Istanbul"
+  ]
+}

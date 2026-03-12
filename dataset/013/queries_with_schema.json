@@ -1,0 +1,53 @@
+{
+  "query_001": {
+    "original_query": "Find all books borrowed in the last month",
+    "canonical_intents": [
+      "Find all books that have a loan date within the last 30 days",
+      "Find all books that were borrowed in the previous calendar month",
+      "Find all books currently on loan that were borrowed in the last month",
+      "Find all books with loan records from the last month, including returned books"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"loanDate\",\n          \"value\": {\n            \"subtract\": [\n              {\n                \"currentDate\": {}\n              },\n              30\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"loanDate\",\n          \"value\": {\n            \"subtract\": [\n              {\n                \"currentDate\": {}\n              },\n              {\n                \"multiply\": [30, 86400000]\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"must\": [\n          {\n            \"gte\": {\n              \"field\": \"loanDate\",\n              \"value\": {\n                \"subtract\": [\n                  {\n                    \"currentDate\": {}\n                  },\n                  \"P1M\"\n                ]\n              }\n            }\n          }\n        ]\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {\n    \"exists\": {\n      \"relation\": \"Loan\",\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"loanDate\",\n          \"value\": {\n            \"subtract\": [\n              {\n                \"currentDate\": {}\n              },\n              {\n                \"multiply\": [30, 86400000]\n              }\n            ]\n          }\n        }\n      }\n    }\n  },\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"gte\": {\n          \"field\": \"loanDate\",\n          \"value\": {\n            \"subtract\": [\n              {\n                \"currentDate\": {}\n              },\n              {\n                \"multiply\": [30, 86400000]\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show books written by Turkish authors",
+    "canonical_intents": [
+      "Find books where the author's nationality is Turkish"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Author\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Nationality\": {\n          \"queryDsl\": {\n            \"or\": [\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"countryName\",\n                  \"value\": \"Turkey\"\n                }\n              },\n              {\n                \"containsIgnoreCase\": {\n                  \"field\": \"countryName\",\n                  \"value\": \"Turkish\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Find overdue book loans",
+    "canonical_intents": [
+      "Find all book loans where the due date has passed and the book has not been returned"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"must\": [\n          {\n            \"lt\": {\n              \"field\": \"dueDate\",\n              \"value\": {\n                \"currentDate\": {}\n              }\n            }\n          },\n          {\n            \"isNull\": {\n              \"field\": \"returnDate\"\n            }\n          }\n        ]\n      },\n      \"relations\": {}\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Books in Science Fiction category published after 2020",
+    "canonical_intents": [
+      "Find books where the category name is \"Science Fiction\" and the publication year is greater than 2020"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"publicationYear\",\n      \"value\": 2020\n    }\n  },\n  \"relations\": {\n    \"Category\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"categoryName\",\n          \"value\": \"Science Fiction\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show members with more than 5 active loans",
+    "canonical_intents": [
+      "Retrieve all members who have more than 5 loans with status indicating active loans"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"exists\": {\n      \"relation\": \"Loan\",\n      \"queryDsl\": {\n        \"and\": [\n          {\n            \"eq\": [\"status\", \"active\"]\n          },\n          {\n            \"exists\": {\n              \"relation\": \"Member\",\n              \"queryDsl\": {}\n            }\n          }\n        ]\n      }\n    }\n  },\n  \"relations\": {\n    \"Loan\": {\n      \"queryDsl\": {\n        \"eq\": [\"status\", \"active\"]\n      },\n      \"relations\": {\n        \"Member\": {\n          \"queryDsl\": {}\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

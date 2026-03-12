@@ -1,0 +1,20 @@
+{
+  "query_001": [
+    "Find all books that have a loan date within the last 30 days",
+    "Find all books that were borrowed in the previous calendar month",
+    "Find all books currently on loan that were borrowed in the last month",
+    "Find all books with loan records from the last month, including returned books"
+  ],
+  "query_002": [
+    "Find books where the author's nationality is Turkish"
+  ],
+  "query_003": [
+    "Find all book loans where the due date has passed and the book has not been returned"
+  ],
+  "query_004": [
+    "Find books where the category name is \"Science Fiction\" and the publication year is greater than 2020"
+  ],
+  "query_005": [
+    "Retrieve all members who have more than 5 loans with status indicating active loans"
+  ]
+}

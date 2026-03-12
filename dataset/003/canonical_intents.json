@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Retrieve enrollment records for the Fall 2024 semester"
+  ],
+  "query_002": [
+    "Retrieve all students whose major is Computer Science"
+  ],
+  "query_003": [
+    "Find courses where credits are greater than 3"
+  ],
+  "query_004": [
+    "Find all enrollments where grade equals \"A\""
+  ],
+  "query_005": [
+    "Find courses where the instructor's department is \"CS\""
+  ]
+}

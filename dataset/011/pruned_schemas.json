@@ -1,0 +1,245 @@
+{
+  "query_001": {
+    "name": "InventoryItem",
+    "type": "object",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "InventoryItem",
+    "type": "object",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Warehouse",
+        "type": "object",
+        "schema_id": "bbbb2222-cccc-3333-dddd-444455556666",
+        "fields": [
+          {
+            "name": "warehouseName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_003": {
+    "name": "InventoryItem",
+    "type": "object",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Warehouse",
+        "type": "object",
+        "schema_id": "bbbb2222-cccc-3333-dddd-444455556666",
+        "fields": [
+          {
+            "name": "warehouseName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Supplier",
+        "type": "object",
+        "schema_id": "cccc3333-dddd-4444-eeee-555566667777",
+        "fields": [
+          {
+            "name": "supplierName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Category",
+        "type": "object",
+        "schema_id": "dddd4444-eeee-5555-ffff-666677778888",
+        "fields": [
+          {
+            "name": "categoryName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_004": {
+    "name": "InventoryItem",
+    "type": "object",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Supplier",
+        "type": "object",
+        "schema_id": "cccc3333-dddd-4444-eeee-555566667777",
+        "fields": [
+          {
+            "name": "supplierName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "InventoryItem",
+    "type": "object",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": []
+  }
+}

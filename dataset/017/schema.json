@@ -1,0 +1,915 @@
+{
+  "film-root-zz11-yy22-xx33-ww44": {
+    "name": "Film",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "root": true,
+    "hierarchy": {
+      "name": "Film",
+      "type": "object",
+      "schema_id": "film-root-zz11-yy22-xx33-ww44",
+      "children": [
+        {
+          "name": "Production",
+          "type": "object",
+          "schema_id": "production-yy22-xx33-ww44-vv55",
+          "children": [
+            {
+              "name": "Studio",
+              "type": "object",
+              "schema_id": "studio-xx33-ww44-vv55-uu66",
+              "children": [
+                {
+                  "name": "ProductionCompany",
+                  "type": "object",
+                  "schema_id": "productioncompany-ww44-vv55-uu66-tt77",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-vv55-uu66-tt77-ss88",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Director",
+              "type": "object",
+              "schema_id": "director-uu66-tt77-ss88-rr99",
+              "children": [
+                {
+                  "name": "Award",
+                  "type": "array",
+                  "schema_id": "award-tt77-ss88-rr99-qq00",
+                  "children": [
+                    {
+                      "name": "Festival",
+                      "type": "object",
+                      "schema_id": "festival-ss88-rr99-qq00-pp11",
+                      "children": [
+                        {
+                          "name": "Country",
+                          "type": "object",
+                          "schema_id": "country-vv55-uu66-tt77-ss88",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Producer",
+              "type": "array",
+              "schema_id": "producer-rr99-qq00-pp11-oo22",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Cast",
+          "type": "array",
+          "schema_id": "cast-qq00-pp11-oo22-nn33",
+          "children": [
+            {
+              "name": "Actor",
+              "type": "object",
+              "schema_id": "actor-pp11-oo22-nn33-mm44",
+              "children": [
+                {
+                  "name": "Award",
+                  "type": "array",
+                  "schema_id": "award-tt77-ss88-rr99-qq00",
+                  "children": []
+                },
+                {
+                  "name": "Agent",
+                  "type": "object",
+                  "schema_id": "agent-oo22-nn33-mm44-ll55",
+                  "children": [
+                    {
+                      "name": "Agency",
+                      "type": "object",
+                      "schema_id": "agency-nn33-mm44-ll55-kk66",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Role",
+              "type": "object",
+              "schema_id": "role-mm44-ll55-kk66-jj77",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Crew",
+          "type": "array",
+          "schema_id": "crew-ll55-kk66-jj77-ii88",
+          "children": [
+            {
+              "name": "CrewMember",
+              "type": "object",
+              "schema_id": "crewmember-kk66-jj77-ii88-hh99",
+              "children": [
+                {
+                  "name": "Department",
+                  "type": "object",
+                  "schema_id": "department-jj77-ii88-hh99-gg00",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Position",
+              "type": "object",
+              "schema_id": "position-ii88-hh99-gg00-ff11",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Location",
+          "type": "array",
+          "schema_id": "location-hh99-gg00-ff11-ee22",
+          "children": [
+            {
+              "name": "ShootingLocation",
+              "type": "object",
+              "schema_id": "shootinglocation-gg00-ff11-ee22-dd33",
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-ff11-ee22-dd33-cc44",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-vv55-uu66-tt77-ss88",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Set",
+              "type": "object",
+              "schema_id": "set-ee22-dd33-cc44-bb55",
+              "children": [
+                {
+                  "name": "Studio",
+                  "type": "object",
+                  "schema_id": "studio-xx33-ww44-vv55-uu66",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Budget",
+          "type": "object",
+          "schema_id": "budget-dd33-cc44-bb55-aa66",
+          "children": [
+            {
+              "name": "Funding",
+              "type": "array",
+              "schema_id": "funding-cc44-bb55-aa66-zz77",
+              "children": [
+                {
+                  "name": "Investor",
+                  "type": "object",
+                  "schema_id": "investor-bb55-aa66-zz77-yy88",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-vv55-uu66-tt77-ss88",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Insurance",
+              "type": "object",
+              "schema_id": "insurance-aa66-zz77-yy88-xx99",
+              "children": [
+                {
+                  "name": "InsuranceCompany",
+                  "type": "object",
+                  "schema_id": "insurancecompany-zz77-yy88-xx99-ww00",
+                  "children": []
+                },
+                {
+                  "name": "Claim",
+                  "type": "array",
+                  "schema_id": "claim-yy88-xx99-ww00-vv11",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PostProduction",
+          "type": "object",
+          "schema_id": "postproduction-xx99-ww00-vv11-uu22",
+          "children": [
+            {
+              "name": "VisualEffects",
+              "type": "object",
+              "schema_id": "visualeffects-ww00-vv11-uu22-tt33",
+              "children": [
+                {
+                  "name": "VFXStudio",
+                  "type": "object",
+                  "schema_id": "vfxstudio-vv11-uu22-tt33-ss44",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-vv55-uu66-tt77-ss88",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "MusicScore",
+              "type": "object",
+              "schema_id": "musicscore-uu22-tt33-ss44-rr55",
+              "children": [
+                {
+                  "name": "Composer",
+                  "type": "object",
+                  "schema_id": "composer-tt33-ss44-rr55-qq66",
+                  "children": [
+                    {
+                      "name": "Award",
+                      "type": "array",
+                      "schema_id": "award-tt77-ss88-rr99-qq00",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Editing",
+              "type": "object",
+              "schema_id": "editing-ss44-rr55-qq66-pp77",
+              "children": [
+                {
+                  "name": "Editor",
+                  "type": "object",
+                  "schema_id": "editor-rr55-qq66-pp77-oo88",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Distribution",
+          "type": "object",
+          "schema_id": "distribution-qq66-pp77-oo88-nn99",
+          "children": [
+            {
+              "name": "Distributor",
+              "type": "array",
+              "schema_id": "distributor-pp77-oo88-nn99-mm00",
+              "children": [
+                {
+                  "name": "Territory",
+                  "type": "object",
+                  "schema_id": "territory-oo88-nn99-mm00-ll11",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-vv55-uu66-tt77-ss88",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "StreamingPlatform",
+              "type": "array",
+              "schema_id": "streamingplatform-nn99-mm00-ll11-kk22",
+              "children": [
+                {
+                  "name": "Platform",
+                  "type": "object",
+                  "schema_id": "platform-mm00-ll11-kk22-jj33",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BoxOffice",
+          "type": "object",
+          "schema_id": "boxoffice-ll11-kk22-jj33-ii44",
+          "children": [
+            {
+              "name": "Revenue",
+              "type": "array",
+              "schema_id": "revenue-kk22-jj33-ii44-hh55",
+              "children": [
+                {
+                  "name": "Country",
+                  "type": "object",
+                  "schema_id": "country-vv55-uu66-tt77-ss88",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Award",
+          "type": "array",
+          "schema_id": "award-tt77-ss88-rr99-qq00",
+          "children": [
+            {
+              "name": "Festival",
+              "type": "object",
+              "schema_id": "festival-ss88-rr99-qq00-pp11",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Equipment",
+          "type": "array",
+          "schema_id": "equipment-jj33-ii44-hh55-gg66",
+          "children": [
+            {
+              "name": "Camera",
+              "type": "object",
+              "schema_id": "camera-ii44-hh55-gg66-ff77",
+              "children": [
+                {
+                  "name": "Manufacturer",
+                  "type": "object",
+                  "schema_id": "manufacturer-hh55-gg66-ff77-ee88",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CastingCall",
+          "type": "array",
+          "schema_id": "castingcall-gg66-ff77-ee88-dd99",
+          "children": [
+            {
+              "name": "Role",
+              "type": "object",
+              "schema_id": "role-mm44-ll55-kk66-jj77",
+              "children": []
+            },
+            {
+              "name": "CastingDirector",
+              "type": "object",
+              "schema_id": "castingdirector-ff77-ee88-dd99-cc00",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ]
+  },
+  "production-yy22-xx33-ww44-vv55": {
+    "name": "Production",
+    "schema_id": "production-yy22-xx33-ww44-vv55",
+    "fields": [
+      {
+        "name": "startDate",
+        "type": "date"
+      },
+      {
+        "name": "endDate",
+        "type": "date"
+      }
+    ]
+  },
+  "studio-xx33-ww44-vv55-uu66": {
+    "name": "Studio",
+    "schema_id": "studio-xx33-ww44-vv55-uu66",
+    "fields": [
+      {
+        "name": "studioName",
+        "type": "string"
+      }
+    ]
+  },
+  "productioncompany-ww44-vv55-uu66-tt77": {
+    "name": "ProductionCompany",
+    "schema_id": "productioncompany-ww44-vv55-uu66-tt77",
+    "fields": [
+      {
+        "name": "companyName",
+        "type": "string"
+      }
+    ]
+  },
+  "country-vv55-uu66-tt77-ss88": {
+    "name": "Country",
+    "schema_id": "country-vv55-uu66-tt77-ss88",
+    "fields": [
+      {
+        "name": "countryName",
+        "type": "string"
+      }
+    ]
+  },
+  "director-uu66-tt77-ss88-rr99": {
+    "name": "Director",
+    "schema_id": "director-uu66-tt77-ss88-rr99",
+    "fields": [
+      {
+        "name": "directorName",
+        "type": "string"
+      },
+      {
+        "name": "nationality",
+        "type": "string"
+      }
+    ]
+  },
+  "award-tt77-ss88-rr99-qq00": {
+    "name": "Award",
+    "schema_id": "award-tt77-ss88-rr99-qq00",
+    "fields": [
+      {
+        "name": "awardName",
+        "type": "string"
+      },
+      {
+        "name": "year",
+        "type": "integer"
+      }
+    ]
+  },
+  "festival-ss88-rr99-qq00-pp11": {
+    "name": "Festival",
+    "schema_id": "festival-ss88-rr99-qq00-pp11",
+    "fields": [
+      {
+        "name": "festivalName",
+        "type": "string"
+      }
+    ]
+  },
+  "producer-rr99-qq00-pp11-oo22": {
+    "name": "Producer",
+    "schema_id": "producer-rr99-qq00-pp11-oo22",
+    "fields": [
+      {
+        "name": "producerName",
+        "type": "string"
+      }
+    ]
+  },
+  "cast-qq00-pp11-oo22-nn33": {
+    "name": "Cast",
+    "schema_id": "cast-qq00-pp11-oo22-nn33",
+    "fields": [
+      {
+        "name": "castId",
+        "type": "string"
+      }
+    ]
+  },
+  "actor-pp11-oo22-nn33-mm44": {
+    "name": "Actor",
+    "schema_id": "actor-pp11-oo22-nn33-mm44",
+    "fields": [
+      {
+        "name": "actorName",
+        "type": "string"
+      }
+    ]
+  },
+  "agent-oo22-nn33-mm44-ll55": {
+    "name": "Agent",
+    "schema_id": "agent-oo22-nn33-mm44-ll55",
+    "fields": [
+      {
+        "name": "agentName",
+        "type": "string"
+      }
+    ]
+  },
+  "agency-nn33-mm44-ll55-kk66": {
+    "name": "Agency",
+    "schema_id": "agency-nn33-mm44-ll55-kk66",
+    "fields": [
+      {
+        "name": "agencyName",
+        "type": "string"
+      }
+    ]
+  },
+  "role-mm44-ll55-kk66-jj77": {
+    "name": "Role",
+    "schema_id": "role-mm44-ll55-kk66-jj77",
+    "fields": [
+      {
+        "name": "roleName",
+        "type": "string"
+      },
+      {
+        "name": "roleType",
+        "type": "string"
+      }
+    ]
+  },
+  "crew-ll55-kk66-jj77-ii88": {
+    "name": "Crew",
+    "schema_id": "crew-ll55-kk66-jj77-ii88",
+    "fields": [
+      {
+        "name": "crewId",
+        "type": "string"
+      }
+    ]
+  },
+  "crewmember-kk66-jj77-ii88-hh99": {
+    "name": "CrewMember",
+    "schema_id": "crewmember-kk66-jj77-ii88-hh99",
+    "fields": [
+      {
+        "name": "memberName",
+        "type": "string"
+      }
+    ]
+  },
+  "department-jj77-ii88-hh99-gg00": {
+    "name": "Department",
+    "schema_id": "department-jj77-ii88-hh99-gg00",
+    "fields": [
+      {
+        "name": "departmentName",
+        "type": "string"
+      }
+    ]
+  },
+  "position-ii88-hh99-gg00-ff11": {
+    "name": "Position",
+    "schema_id": "position-ii88-hh99-gg00-ff11",
+    "fields": [
+      {
+        "name": "positionTitle",
+        "type": "string"
+      }
+    ]
+  },
+  "location-hh99-gg00-ff11-ee22": {
+    "name": "Location",
+    "schema_id": "location-hh99-gg00-ff11-ee22",
+    "fields": [
+      {
+        "name": "locationId",
+        "type": "string"
+      }
+    ]
+  },
+  "shootinglocation-gg00-ff11-ee22-dd33": {
+    "name": "ShootingLocation",
+    "schema_id": "shootinglocation-gg00-ff11-ee22-dd33",
+    "fields": [
+      {
+        "name": "locationName",
+        "type": "string"
+      }
+    ]
+  },
+  "city-ff11-ee22-dd33-cc44": {
+    "name": "City",
+    "schema_id": "city-ff11-ee22-dd33-cc44",
+    "fields": [
+      {
+        "name": "cityName",
+        "type": "string"
+      }
+    ]
+  },
+  "set-ee22-dd33-cc44-bb55": {
+    "name": "Set",
+    "schema_id": "set-ee22-dd33-cc44-bb55",
+    "fields": [
+      {
+        "name": "setName",
+        "type": "string"
+      }
+    ]
+  },
+  "budget-dd33-cc44-bb55-aa66": {
+    "name": "Budget",
+    "schema_id": "budget-dd33-cc44-bb55-aa66",
+    "fields": [
+      {
+        "name": "totalBudget",
+        "type": "float"
+      }
+    ]
+  },
+  "funding-cc44-bb55-aa66-zz77": {
+    "name": "Funding",
+    "schema_id": "funding-cc44-bb55-aa66-zz77",
+    "fields": [
+      {
+        "name": "amount",
+        "type": "float"
+      }
+    ]
+  },
+  "investor-bb55-aa66-zz77-yy88": {
+    "name": "Investor",
+    "schema_id": "investor-bb55-aa66-zz77-yy88",
+    "fields": [
+      {
+        "name": "investorName",
+        "type": "string"
+      }
+    ]
+  },
+  "insurance-aa66-zz77-yy88-xx99": {
+    "name": "Insurance",
+    "schema_id": "insurance-aa66-zz77-yy88-xx99",
+    "fields": [
+      {
+        "name": "policyNumber",
+        "type": "string"
+      },
+      {
+        "name": "coverageAmount",
+        "type": "float"
+      }
+    ]
+  },
+  "insurancecompany-zz77-yy88-xx99-ww00": {
+    "name": "InsuranceCompany",
+    "schema_id": "insurancecompany-zz77-yy88-xx99-ww00",
+    "fields": [
+      {
+        "name": "companyName",
+        "type": "string"
+      }
+    ]
+  },
+  "claim-yy88-xx99-ww00-vv11": {
+    "name": "Claim",
+    "schema_id": "claim-yy88-xx99-ww00-vv11",
+    "fields": [
+      {
+        "name": "claimAmount",
+        "type": "float"
+      },
+      {
+        "name": "claimDate",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "postproduction-xx99-ww00-vv11-uu22": {
+    "name": "PostProduction",
+    "schema_id": "postproduction-xx99-ww00-vv11-uu22",
+    "fields": [
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "visualeffects-ww00-vv11-uu22-tt33": {
+    "name": "VisualEffects",
+    "schema_id": "visualeffects-ww00-vv11-uu22-tt33",
+    "fields": [
+      {
+        "name": "vfxBudget",
+        "type": "float"
+      }
+    ]
+  },
+  "vfxstudio-vv11-uu22-tt33-ss44": {
+    "name": "VFXStudio",
+    "schema_id": "vfxstudio-vv11-uu22-tt33-ss44",
+    "fields": [
+      {
+        "name": "studioName",
+        "type": "string"
+      }
+    ]
+  },
+  "musicscore-uu22-tt33-ss44-rr55": {
+    "name": "MusicScore",
+    "schema_id": "musicscore-uu22-tt33-ss44-rr55",
+    "fields": [
+      {
+        "name": "scoreType",
+        "type": "string"
+      }
+    ]
+  },
+  "composer-tt33-ss44-rr55-qq66": {
+    "name": "Composer",
+    "schema_id": "composer-tt33-ss44-rr55-qq66",
+    "fields": [
+      {
+        "name": "composerName",
+        "type": "string"
+      }
+    ]
+  },
+  "editing-ss44-rr55-qq66-pp77": {
+    "name": "Editing",
+    "schema_id": "editing-ss44-rr55-qq66-pp77",
+    "fields": [
+      {
+        "name": "editingStatus",
+        "type": "string"
+      }
+    ]
+  },
+  "editor-rr55-qq66-pp77-oo88": {
+    "name": "Editor",
+    "schema_id": "editor-rr55-qq66-pp77-oo88",
+    "fields": [
+      {
+        "name": "editorName",
+        "type": "string"
+      }
+    ]
+  },
+  "distribution-qq66-pp77-oo88-nn99": {
+    "name": "Distribution",
+    "schema_id": "distribution-qq66-pp77-oo88-nn99",
+    "fields": [
+      {
+        "name": "distributionStrategy",
+        "type": "string"
+      }
+    ]
+  },
+  "distributor-pp77-oo88-nn99-mm00": {
+    "name": "Distributor",
+    "schema_id": "distributor-pp77-oo88-nn99-mm00",
+    "fields": [
+      {
+        "name": "distributorName",
+        "type": "string"
+      }
+    ]
+  },
+  "territory-oo88-nn99-mm00-ll11": {
+    "name": "Territory",
+    "schema_id": "territory-oo88-nn99-mm00-ll11",
+    "fields": [
+      {
+        "name": "territoryName",
+        "type": "string"
+      }
+    ]
+  },
+  "streamingplatform-nn99-mm00-ll11-kk22": {
+    "name": "StreamingPlatform",
+    "schema_id": "streamingplatform-nn99-mm00-ll11-kk22",
+    "fields": [
+      {
+        "name": "rightsType",
+        "type": "string"
+      }
+    ]
+  },
+  "platform-mm00-ll11-kk22-jj33": {
+    "name": "Platform",
+    "schema_id": "platform-mm00-ll11-kk22-jj33",
+    "fields": [
+      {
+        "name": "platformName",
+        "type": "string"
+      }
+    ]
+  },
+  "boxoffice-ll11-kk22-jj33-ii44": {
+    "name": "BoxOffice",
+    "schema_id": "boxoffice-ll11-kk22-jj33-ii44",
+    "fields": [
+      {
+        "name": "totalRevenue",
+        "type": "float"
+      }
+    ]
+  },
+  "revenue-kk22-jj33-ii44-hh55": {
+    "name": "Revenue",
+    "schema_id": "revenue-kk22-jj33-ii44-hh55",
+    "fields": [
+      {
+        "name": "amount",
+        "type": "float"
+      }
+    ]
+  },
+  "equipment-jj33-ii44-hh55-gg66": {
+    "name": "Equipment",
+    "schema_id": "equipment-jj33-ii44-hh55-gg66",
+    "fields": [
+      {
+        "name": "equipmentType",
+        "type": "string"
+      }
+    ]
+  },
+  "camera-ii44-hh55-gg66-ff77": {
+    "name": "Camera",
+    "schema_id": "camera-ii44-hh55-gg66-ff77",
+    "fields": [
+      {
+        "name": "cameraModel",
+        "type": "string"
+      }
+    ]
+  },
+  "manufacturer-hh55-gg66-ff77-ee88": {
+    "name": "Manufacturer",
+    "schema_id": "manufacturer-hh55-gg66-ff77-ee88",
+    "fields": [
+      {
+        "name": "manufacturerName",
+        "type": "string"
+      }
+    ]
+  },
+  "castingcall-gg66-ff77-ee88-dd99": {
+    "name": "CastingCall",
+    "schema_id": "castingcall-gg66-ff77-ee88-dd99",
+    "fields": [
+      {
+        "name": "callDate",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "castingdirector-ff77-ee88-dd99-cc00": {
+    "name": "CastingDirector",
+    "schema_id": "castingdirector-ff77-ee88-dd99-cc00",
+    "fields": [
+      {
+        "name": "directorName",
+        "type": "string"
+      }
+    ]
+  }
+}

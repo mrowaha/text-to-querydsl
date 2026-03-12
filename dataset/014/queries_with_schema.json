@@ -1,0 +1,227 @@
+{
+  "query_001": {
+    "original_query": "Find all orders from Istanbul customers",
+    "canonical_intents": [
+      "Find all orders where the customer's city is Istanbul"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Address\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"City\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"cityName\",\n                  \"value\": \"Istanbul\"\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show products from international sellers",
+    "canonical_intents": [
+      "Retrieve products whose seller operates warehouses located in a country different from the buyer's country",
+      "Retrieve products sold by sellers whose warehouse country is not the platform's domestic country",
+      "Retrieve products whose manufacturer country is different from the seller's operating country",
+      "Retrieve products whose manufacturer is located in a country different from the platform's domestic country"
+    ],
+    "canonical_queries": [
+      {
+        "queryDsl": {},
+        "relations": {
+          "OrderItem": {
+            "queryDsl": {},
+            "relations": {
+              "Product": {
+                "queryDsl": {},
+                "relations": {
+                  "Seller": {
+                    "queryDsl": {},
+                    "relations": {
+                      "Warehouse": {
+                        "queryDsl": {},
+                        "relations": {
+                          "Location": {
+                            "queryDsl": {},
+                            "relations": {
+                              "City": {
+                                "queryDsl": {},
+                                "relations": {
+                                  "Country": {
+                                    "queryDsl": {
+                                      "ne": {
+                                        "field": "countryCode",
+                                        "value": "BUYER_COUNTRY"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "queryDsl": {},
+        "relations": {
+          "OrderItem": {
+            "queryDsl": {},
+            "relations": {
+              "Product": {
+                "queryDsl": {},
+                "relations": {
+                  "Seller": {
+                    "queryDsl": {},
+                    "relations": {
+                      "Warehouse": {
+                        "queryDsl": {},
+                        "relations": {
+                          "Location": {
+                            "queryDsl": {},
+                            "relations": {
+                              "City": {
+                                "queryDsl": {},
+                                "relations": {
+                                  "Country": {
+                                    "queryDsl": {
+                                      "ne": {
+                                        "field": "countryCode",
+                                        "value": "PLATFORM_COUNTRY"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "queryDsl": {},
+        "relations": {
+          "OrderItem": {
+            "queryDsl": {},
+            "relations": {
+              "Product": {
+                "queryDsl": {},
+                "relations": {
+                  "Brand": {
+                    "queryDsl": {},
+                    "relations": {
+                      "Manufacturer": {
+                        "queryDsl": {},
+                        "relations": {
+                          "Country": {
+                            "queryDsl": {
+                              "isNotNull": {
+                                "field": "countryCode"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Seller": {
+                    "queryDsl": {},
+                    "relations": {
+                      "Warehouse": {
+                        "queryDsl": {},
+                        "relations": {
+                          "Location": {
+                            "queryDsl": {},
+                            "relations": {
+                              "City": {
+                                "queryDsl": {},
+                                "relations": {
+                                  "Country": {
+                                    "queryDsl": {
+                                      "isNotNull": {
+                                        "field": "countryCode"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "queryDsl": {},
+        "relations": {
+          "OrderItem": {
+            "queryDsl": {},
+            "relations": {
+              "Product": {
+                "queryDsl": {},
+                "relations": {
+                  "Brand": {
+                    "queryDsl": {},
+                    "relations": {
+                      "Manufacturer": {
+                        "queryDsl": {},
+                        "relations": {
+                          "Country": {
+                            "queryDsl": {
+                              "ne": {
+                                "field": "countryCode",
+                                "value": "PLATFORM_COUNTRY"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "query_003": {
+    "original_query": "Find orders with express shipping to Ankara",
+    "canonical_intents": [
+      "Find orders where the shipment delivery type is \"express\" and the shipping address city is \"Ankara\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Shipment\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"deliveryType\",\n          \"value\": \"express\"\n        }\n      },\n      \"relations\": {\n        \"ShippingAddress\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"City\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"cityName\",\n                  \"value\": \"Ankara\"\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Products with discounts over 30 percent",
+    "canonical_intents": [
+      "Find products that have discounts greater than 30 percent"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"OrderItem\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Discount\": {\n          \"queryDsl\": {\n            \"gt\": {\n              \"field\": \"discountPercent\",\n              \"value\": 30\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show sellers with rating above 4.5",
+    "canonical_intents": [
+      "Find all sellers with average rating greater than 4.5"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"OrderItem\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Product\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Seller\": {\n              \"queryDsl\": {},\n              \"relations\": {\n                \"SellerRating\": {\n                  \"queryDsl\": {\n                    \"gt\": {\n                      \"field\": \"averageRating\",\n                      \"value\": 4.5\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

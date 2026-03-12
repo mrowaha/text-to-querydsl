@@ -1,0 +1,171 @@
+{
+  "query_001": {
+    "query": "Enrollments from Fall 2024",
+    "pruned_schema": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "fields": [
+        {
+          "name": "semester",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "semester",
+          "value": "Fall 2024"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Students majoring in Computer Science",
+    "pruned_schema": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Student",
+          "type": "object",
+          "schema_id": "66666666-aaaa-bbbb-cccc-666666666666",
+          "fields": [
+            {
+              "name": "major",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Student": {
+          "queryDsl": {
+            "eq": {
+              "field": "major",
+              "value": "Computer Science"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Courses worth more than 3 credits",
+    "pruned_schema": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Course",
+          "type": "object",
+          "schema_id": "77777777-aaaa-bbbb-cccc-777777777777",
+          "fields": [
+            {
+              "name": "credits",
+              "type": "integer"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Course": {
+          "queryDsl": {
+            "gt": {
+              "field": "credits",
+              "value": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Enrollments with grade A",
+    "pruned_schema": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "fields": [
+        {
+          "name": "grade",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "grade",
+          "value": "A"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_005": {
+    "query": "Courses taught by instructors from CS",
+    "pruned_schema": {
+      "name": "Enrollment",
+      "type": "object",
+      "schema_id": "55555555-aaaa-bbbb-cccc-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Course",
+          "type": "object",
+          "schema_id": "77777777-aaaa-bbbb-cccc-777777777777",
+          "fields": [],
+          "children": [
+            {
+              "name": "Instructor",
+              "type": "object",
+              "schema_id": "88888888-aaaa-bbbb-cccc-888888888888",
+              "fields": [
+                {
+                  "name": "department",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Course": {
+          "queryDsl": {},
+          "relations": {
+            "Instructor": {
+              "queryDsl": {
+                "eq": {
+                  "field": "department",
+                  "value": "CS"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

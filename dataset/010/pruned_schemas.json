@@ -1,0 +1,188 @@
+{
+  "query_001": {
+    "name": "Project",
+    "type": "object",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "Project",
+    "type": "object",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Project",
+    "type": "object",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Project",
+    "type": "object",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "ProjectManager",
+        "type": "object",
+        "schema_id": "cccc2222-dddd-3333-eeee-444455556666",
+        "fields": [
+          {
+            "name": "managerName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Project",
+    "type": "object",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Team",
+        "type": "object",
+        "schema_id": "dddd3333-eeee-4444-ffff-555566667777",
+        "fields": [
+          {
+            "name": "teamName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

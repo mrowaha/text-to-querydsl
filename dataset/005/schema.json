@@ -1,0 +1,89 @@
+{
+  "aaaa1111-0000-0000-0000-aaaaaaaaaaaa": {
+    "name": "Order",
+    "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+    "root": true,
+    "hierarchy": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "aaaa1111-0000-0000-0000-aaaaaaaaaaaa",
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "bbbb2222-0000-0000-0000-bbbbbbbbbbbb",
+          "children": []
+        },
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "cccc3333-0000-0000-0000-cccccccccccc",
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "dddd4444-0000-0000-0000-dddddddddddd",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "orderDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "number"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "shippingAddress",
+        "type": "string"
+      }
+    ]
+  },
+  "bbbb2222-0000-0000-0000-bbbbbbbbbbbb": {
+    "name": "Customer",
+    "schema_id": "bbbb2222-0000-0000-0000-bbbbbbbbbbbb",
+    "fields": [
+      {
+        "name": "email",
+        "type": "string"
+      },
+      {
+        "name": "country",
+        "type": "string"
+      }
+    ]
+  },
+  "cccc3333-0000-0000-0000-cccccccccccc": {
+    "name": "OrderItem",
+    "schema_id": "cccc3333-0000-0000-0000-cccccccccccc",
+    "fields": [
+      {
+        "name": "quantity",
+        "type": "integer"
+      }
+    ]
+  },
+  "dddd4444-0000-0000-0000-dddddddddddd": {
+    "name": "Product",
+    "schema_id": "dddd4444-0000-0000-0000-dddddddddddd",
+    "fields": [
+      {
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "number"
+      }
+    ]
+  }
+}

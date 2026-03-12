@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Find films in production starting in 2025",
+    "canonical_intents": [
+      "Find films where productionStatus is \"in production\" and Production.startDate is in the year 2025"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"productionStatus\",\n      \"value\": \"in production\"\n    }\n  },\n  \"relations\": {\n    \"Production\": {\n      \"queryDsl\": {\n        \"and\": [\n          {\n            \"gte\": {\n              \"field\": \"startDate\",\n              \"value\": \"2025-01-01\"\n            }\n          },\n          {\n            \"lt\": {\n              \"field\": \"startDate\",\n              \"value\": \"2026-01-01\"\n            }\n          }\n        ]\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show movies directed by Turkish filmmakers",
+    "canonical_intents": [
+      "Show films where the director's nationality is Turkish"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Production\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Director\": {\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"nationality\",\n              \"value\": \"Turkish\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Find films with budget over 10 million dollars",
+    "canonical_intents": [
+      "Find films where the total budget is greater than 10,000,000 dollars"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Budget\": {\n      \"queryDsl\": {\n        \"gt\": {\n          \"field\": \"totalBudget\",\n          \"value\": 10000000\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Movies featuring award-winning actors",
+    "canonical_intents": [
+      "Find films that have actors with awards"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Cast\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"Actor\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"Award\": {\n              \"queryDsl\": {\n                \"exists\": true\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show films shooting on location in Istanbul",
+    "canonical_intents": [
+      "Find films with shooting locations in Istanbul"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Location\": {\n      \"queryDsl\": {},\n      \"relations\": {\n        \"ShootingLocation\": {\n          \"queryDsl\": {},\n          \"relations\": {\n            \"City\": {\n              \"queryDsl\": {\n                \"eq\": {\n                  \"field\": \"cityName\",\n                  \"value\": \"Istanbul\"\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  }
+}

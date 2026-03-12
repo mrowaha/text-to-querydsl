@@ -1,0 +1,25 @@
+[project]
+name = "text-to-querydsl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents>=0.6.4",
+    "models",
+    "system_agents",
+    "querydsl",
+    "dataset",
+    "matplotlib>=3.10.8",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+]
+
+[tool.uv.sources]
+models = { workspace = true }
+system_agents = { workspace = true }
+querydsl = { workspace = true }
+dataset = { workspace = true }

@@ -1,0 +1,20 @@
+{
+  "query_001": [
+    "Find properties where listingType is \"for sale\" and location.district.districtName is \"\u00c7ankaya\"",
+    "Find properties where listingType is \"for sale\" and location.neighborhood.neighborhoodName is \"\u00c7ankaya\"",
+    "Find properties where listingType is \"for sale\" and location.city.cityName is \"\u00c7ankaya\"",
+    "Find properties where listingType is \"for sale\" and location.province.provinceName is \"\u00c7ankaya\""
+  ],
+  "query_002": [
+    "Find properties where propertyType is \"apartment\" and the Feature array contains both \"sea view\" and \"balcony\" in the featureName field"
+  ],
+  "query_003": [
+    "Find properties where price is less than 2000000"
+  ],
+  "query_004": [
+    "Find all property listings where the associated real estate agent has at least one certification"
+  ],
+  "query_005": [
+    "Find properties that have building permits with status \"approved\""
+  ]
+}

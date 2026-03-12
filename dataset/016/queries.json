@@ -1,0 +1,280 @@
+{
+  "query_001": {
+    "query": "Find properties for sale in Çankaya",
+    "pruned_schema": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "fields": [],
+      "children": [
+        {
+          "name": "Listing",
+          "type": "object",
+          "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+          "fields": [
+            {
+              "name": "listingType",
+              "type": "string"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "Location",
+          "type": "object",
+          "schema_id": "location-2222-bbbb-3333-cccc",
+          "fields": [],
+          "children": [
+            {
+              "name": "Neighborhood",
+              "type": "object",
+              "schema_id": "neighborhood-3333-cccc-4444-dddd",
+              "fields": [],
+              "children": [
+                {
+                  "name": "District",
+                  "type": "object",
+                  "schema_id": "district-4444-dddd-5555-eeee",
+                  "fields": [
+                    {
+                      "name": "districtName",
+                      "type": "string"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Listing": {
+          "queryDsl": {
+            "eq": {
+              "field": "listingType",
+              "value": "sale"
+            }
+          }
+        },
+        "Location": {
+          "queryDsl": {},
+          "relations": {
+            "Neighborhood": {
+              "queryDsl": {},
+              "relations": {
+                "District": {
+                  "queryDsl": {
+                    "eq": {
+                      "field": "districtName",
+                      "value": "Çankaya"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show apartments with sea view and balcony",
+    "pruned_schema": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "fields": [
+        {
+          "name": "propertyType",
+          "type": "string"
+        }
+      ],
+      "children": [
+        {
+          "name": "Unit",
+          "type": "object",
+          "schema_id": "unit-aaaa-dddd-bbbb-eeee-7777",
+          "fields": [],
+          "children": [
+            {
+              "name": "Feature",
+              "type": "array",
+              "schema_id": "feature-cccc-ffff-dddd-aaaa-9999",
+              "fields": [
+                {
+                  "name": "featureName",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "propertyType",
+          "value": "apartment"
+        }
+      },
+      "relations": {
+        "Unit": {
+          "queryDsl": {},
+          "relations": {
+            "Feature": {
+              "queryDsl": {
+                "in": {
+                  "field": "featureName",
+                  "value": [
+                    "sea view",
+                    "balcony"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Properties with price under 2 million lira",
+    "pruned_schema": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "fields": [
+        {
+          "name": "price",
+          "type": "float"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "lt": {
+          "field": "price",
+          "value": 2000000
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Find listings from certified real estate agents",
+    "pruned_schema": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "fields": [],
+      "children": [
+        {
+          "name": "Listing",
+          "type": "object",
+          "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+          "fields": [],
+          "children": [
+            {
+              "name": "Agent",
+              "type": "object",
+              "schema_id": "agent-cccc-ffff-dddd-aaaa-3333",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Certification",
+                  "type": "array",
+                  "schema_id": "certification-aaaa-dddd-bbbb-eeee-1111",
+                  "fields": [
+                    {
+                      "name": "certificationName",
+                      "type": "string"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Listing": {
+          "queryDsl": {},
+          "relations": {
+            "Agent": {
+              "queryDsl": {},
+              "relations": {
+                "Certification": {
+                  "queryDsl": {
+                    "isNotNull": {
+                      "field": "certificationName"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show properties with approved building permits",
+    "pruned_schema": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "fields": [],
+      "children": [
+        {
+          "name": "Building",
+          "type": "object",
+          "schema_id": "building-8888-bbbb-9999-cccc",
+          "fields": [],
+          "children": [
+            {
+              "name": "BuildingPermit",
+              "type": "array",
+              "schema_id": "buildingpermit-cccc-ffff-dddd-aaaa",
+              "fields": [
+                {
+                  "name": "status",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Building": {
+          "queryDsl": {},
+          "relations": {
+            "BuildingPermit": {
+              "queryDsl": {
+                "eq": {
+                  "field": "status",
+                  "value": "approved"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

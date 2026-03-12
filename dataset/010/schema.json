@@ -1,0 +1,104 @@
+{
+  "bbbb1111-cccc-2222-dddd-333344445555": {
+    "name": "Project",
+    "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+    "root": true,
+    "hierarchy": {
+      "name": "Project",
+      "type": "object",
+      "schema_id": "bbbb1111-cccc-2222-dddd-333344445555",
+      "children": [
+        {
+          "name": "ProjectManager",
+          "type": "object",
+          "schema_id": "cccc2222-dddd-3333-eeee-444455556666",
+          "children": []
+        },
+        {
+          "name": "Team",
+          "type": "object",
+          "schema_id": "dddd3333-eeee-4444-ffff-555566667777",
+          "children": []
+        },
+        {
+          "name": "Client",
+          "type": "object",
+          "schema_id": "eeee4444-ffff-5555-aaaa-666677778888",
+          "children": []
+        },
+        {
+          "name": "TeamMember",
+          "type": "array",
+          "schema_id": "ffff5555-aaaa-6666-bbbb-777788889999",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "projectName",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "startDate",
+        "type": "datetime"
+      },
+      {
+        "name": "deadline",
+        "type": "datetime"
+      },
+      {
+        "name": "budget",
+        "type": "float"
+      },
+      {
+        "name": "priority",
+        "type": "string"
+      }
+    ]
+  },
+  "cccc2222-dddd-3333-eeee-444455556666": {
+    "name": "ProjectManager",
+    "schema_id": "cccc2222-dddd-3333-eeee-444455556666",
+    "fields": [
+      {
+        "name": "managerName",
+        "type": "string"
+      }
+    ]
+  },
+  "dddd3333-eeee-4444-ffff-555566667777": {
+    "name": "Team",
+    "schema_id": "dddd3333-eeee-4444-ffff-555566667777",
+    "fields": [
+      {
+        "name": "teamName",
+        "type": "string"
+      }
+    ]
+  },
+  "eeee4444-ffff-5555-aaaa-666677778888": {
+    "name": "Client",
+    "schema_id": "eeee4444-ffff-5555-aaaa-666677778888",
+    "fields": [
+      {
+        "name": "clientName",
+        "type": "string"
+      }
+    ]
+  },
+  "ffff5555-aaaa-6666-bbbb-777788889999": {
+    "name": "TeamMember",
+    "schema_id": "ffff5555-aaaa-6666-bbbb-777788889999",
+    "fields": [
+      {
+        "name": "memberName",
+        "type": "string"
+      }
+    ]
+  }
+}

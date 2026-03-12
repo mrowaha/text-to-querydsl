@@ -1,0 +1,816 @@
+{
+  "property-root-1111-aaaa-2222-bbbb": {
+    "name": "Property",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "root": true,
+    "hierarchy": {
+      "name": "Property",
+      "type": "object",
+      "schema_id": "property-root-1111-aaaa-2222-bbbb",
+      "children": [
+        {
+          "name": "Location",
+          "type": "object",
+          "schema_id": "location-2222-bbbb-3333-cccc",
+          "children": [
+            {
+              "name": "Neighborhood",
+              "type": "object",
+              "schema_id": "neighborhood-3333-cccc-4444-dddd",
+              "children": [
+                {
+                  "name": "District",
+                  "type": "object",
+                  "schema_id": "district-4444-dddd-5555-eeee",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "object",
+                      "schema_id": "city-5555-eeee-6666-ffff",
+                      "children": [
+                        {
+                          "name": "Province",
+                          "type": "object",
+                          "schema_id": "province-6666-ffff-7777-aaaa",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TransportStation",
+                  "type": "array",
+                  "schema_id": "transportstation-7777-aaaa-8888-bbbb",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Building",
+          "type": "object",
+          "schema_id": "building-8888-bbbb-9999-cccc",
+          "children": [
+            {
+              "name": "Developer",
+              "type": "object",
+              "schema_id": "developer-9999-cccc-aaaa-dddd",
+              "children": [
+                {
+                  "name": "Company",
+                  "type": "object",
+                  "schema_id": "company-aaaa-dddd-bbbb-eeee",
+                  "children": [
+                    {
+                      "name": "LegalStatus",
+                      "type": "object",
+                      "schema_id": "legalstatus-bbbb-eeee-cccc-ffff",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "BuildingPermit",
+              "type": "array",
+              "schema_id": "buildingpermit-cccc-ffff-dddd-aaaa",
+              "children": [
+                {
+                  "name": "IssuingAuthority",
+                  "type": "object",
+                  "schema_id": "issuingauthority-dddd-aaaa-eeee-bbbb",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Amenity",
+              "type": "array",
+              "schema_id": "amenity-eeee-bbbb-ffff-cccc",
+              "children": []
+            },
+            {
+              "name": "EarthquakeCompliance",
+              "type": "object",
+              "schema_id": "earthquakecompliance-ffff-cccc-aaaa-dddd",
+              "children": [
+                {
+                  "name": "Certification",
+                  "type": "object",
+                  "schema_id": "certification-aaaa-dddd-bbbb-eeee-1111",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listing",
+          "type": "object",
+          "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+          "children": [
+            {
+              "name": "Agent",
+              "type": "object",
+              "schema_id": "agent-cccc-ffff-dddd-aaaa-3333",
+              "children": [
+                {
+                  "name": "Agency",
+                  "type": "object",
+                  "schema_id": "agency-dddd-aaaa-eeee-bbbb-4444",
+                  "children": [
+                    {
+                      "name": "License",
+                      "type": "object",
+                      "schema_id": "license-eeee-bbbb-ffff-cccc-5555",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Certification",
+                  "type": "array",
+                  "schema_id": "certification-aaaa-dddd-bbbb-eeee-1111",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Owner",
+              "type": "object",
+              "schema_id": "owner-ffff-cccc-aaaa-dddd-6666",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Unit",
+          "type": "object",
+          "schema_id": "unit-aaaa-dddd-bbbb-eeee-7777",
+          "children": [
+            {
+              "name": "Room",
+              "type": "array",
+              "schema_id": "room-bbbb-eeee-cccc-ffff-8888",
+              "children": []
+            },
+            {
+              "name": "Feature",
+              "type": "array",
+              "schema_id": "feature-cccc-ffff-dddd-aaaa-9999",
+              "children": []
+            },
+            {
+              "name": "SmartHome",
+              "type": "object",
+              "schema_id": "smarthome-dddd-aaaa-eeee-bbbb-aaaa",
+              "children": [
+                {
+                  "name": "System",
+                  "type": "array",
+                  "schema_id": "system-eeee-bbbb-ffff-cccc-bbbb",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inspection",
+          "type": "array",
+          "schema_id": "inspection-ffff-cccc-aaaa-dddd-cccc",
+          "children": [
+            {
+              "name": "Inspector",
+              "type": "object",
+              "schema_id": "inspector-aaaa-dddd-bbbb-eeee-dddd",
+              "children": [
+                {
+                  "name": "License",
+                  "type": "object",
+                  "schema_id": "license-eeee-bbbb-ffff-cccc-5555",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Report",
+              "type": "object",
+              "schema_id": "report-bbbb-eeee-cccc-ffff-eeee",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "FinancialInfo",
+          "type": "object",
+          "schema_id": "financialinfo-cccc-ffff-dddd-aaaa-ffff",
+          "children": [
+            {
+              "name": "MortgageOption",
+              "type": "array",
+              "schema_id": "mortgageoption-dddd-aaaa-eeee-bbbb-1111",
+              "children": [
+                {
+                  "name": "Bank",
+                  "type": "object",
+                  "schema_id": "bank-eeee-bbbb-ffff-cccc-2222",
+                  "children": [
+                    {
+                      "name": "Country",
+                      "type": "object",
+                      "schema_id": "country-ffff-cccc-aaaa-dddd-3333",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Valuation",
+              "type": "object",
+              "schema_id": "valuation-aaaa-dddd-bbbb-eeee-4444",
+              "children": [
+                {
+                  "name": "Appraiser",
+                  "type": "object",
+                  "schema_id": "appraiser-bbbb-eeee-cccc-ffff-5555",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LegalDocument",
+          "type": "array",
+          "schema_id": "legaldocument-cccc-ffff-dddd-aaaa-6666",
+          "children": [
+            {
+              "name": "Lawyer",
+              "type": "object",
+              "schema_id": "lawyer-dddd-aaaa-eeee-bbbb-7777",
+              "children": []
+            },
+            {
+              "name": "TitleDeed",
+              "type": "object",
+              "schema_id": "titledeed-eeee-bbbb-ffff-cccc-8888",
+              "children": [
+                {
+                  "name": "Registry",
+                  "type": "object",
+                  "schema_id": "registry-ffff-cccc-aaaa-dddd-9999",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Investment",
+          "type": "object",
+          "schema_id": "investment-aaaa-dddd-bbbb-eeee-aaaa-1",
+          "children": [
+            {
+              "name": "RentalHistory",
+              "type": "array",
+              "schema_id": "rentalhistory-bbbb-eeee-cccc-ffff-bbbb-1",
+              "children": [
+                {
+                  "name": "Tenant",
+                  "type": "object",
+                  "schema_id": "tenant-cccc-ffff-dddd-aaaa-cccc-1",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "TaxInfo",
+              "type": "object",
+              "schema_id": "taxinfo-dddd-aaaa-eeee-bbbb-dddd-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "location-2222-bbbb-3333-cccc": {
+    "name": "Location",
+    "schema_id": "location-2222-bbbb-3333-cccc",
+    "fields": [
+      {
+        "name": "address",
+        "type": "string"
+      },
+      {
+        "name": "coordinates",
+        "type": "string"
+      }
+    ]
+  },
+  "neighborhood-3333-cccc-4444-dddd": {
+    "name": "Neighborhood",
+    "schema_id": "neighborhood-3333-cccc-4444-dddd",
+    "fields": [
+      {
+        "name": "neighborhoodName",
+        "type": "string"
+      }
+    ]
+  },
+  "district-4444-dddd-5555-eeee": {
+    "name": "District",
+    "schema_id": "district-4444-dddd-5555-eeee",
+    "fields": [
+      {
+        "name": "districtName",
+        "type": "string"
+      }
+    ]
+  },
+  "city-5555-eeee-6666-ffff": {
+    "name": "City",
+    "schema_id": "city-5555-eeee-6666-ffff",
+    "fields": [
+      {
+        "name": "cityName",
+        "type": "string"
+      }
+    ]
+  },
+  "province-6666-ffff-7777-aaaa": {
+    "name": "Province",
+    "schema_id": "province-6666-ffff-7777-aaaa",
+    "fields": [
+      {
+        "name": "provinceName",
+        "type": "string"
+      }
+    ]
+  },
+  "transportstation-7777-aaaa-8888-bbbb": {
+    "name": "TransportStation",
+    "schema_id": "transportstation-7777-aaaa-8888-bbbb",
+    "fields": [
+      {
+        "name": "stationType",
+        "type": "string"
+      },
+      {
+        "name": "distance",
+        "type": "float"
+      }
+    ]
+  },
+  "building-8888-bbbb-9999-cccc": {
+    "name": "Building",
+    "schema_id": "building-8888-bbbb-9999-cccc",
+    "fields": [
+      {
+        "name": "buildingName",
+        "type": "string"
+      },
+      {
+        "name": "constructionYear",
+        "type": "integer"
+      },
+      {
+        "name": "floors",
+        "type": "integer"
+      }
+    ]
+  },
+  "developer-9999-cccc-aaaa-dddd": {
+    "name": "Developer",
+    "schema_id": "developer-9999-cccc-aaaa-dddd",
+    "fields": [
+      {
+        "name": "developerName",
+        "type": "string"
+      }
+    ]
+  },
+  "company-aaaa-dddd-bbbb-eeee": {
+    "name": "Company",
+    "schema_id": "company-aaaa-dddd-bbbb-eeee",
+    "fields": [
+      {
+        "name": "companyName",
+        "type": "string"
+      },
+      {
+        "name": "registrationNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "legalstatus-bbbb-eeee-cccc-ffff": {
+    "name": "LegalStatus",
+    "schema_id": "legalstatus-bbbb-eeee-cccc-ffff",
+    "fields": [
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "buildingpermit-cccc-ffff-dddd-aaaa": {
+    "name": "BuildingPermit",
+    "schema_id": "buildingpermit-cccc-ffff-dddd-aaaa",
+    "fields": [
+      {
+        "name": "permitNumber",
+        "type": "string"
+      },
+      {
+        "name": "approvalDate",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "issuingauthority-dddd-aaaa-eeee-bbbb": {
+    "name": "IssuingAuthority",
+    "schema_id": "issuingauthority-dddd-aaaa-eeee-bbbb",
+    "fields": [
+      {
+        "name": "authorityName",
+        "type": "string"
+      }
+    ]
+  },
+  "amenity-eeee-bbbb-ffff-cccc": {
+    "name": "Amenity",
+    "schema_id": "amenity-eeee-bbbb-ffff-cccc",
+    "fields": [
+      {
+        "name": "amenityName",
+        "type": "string"
+      }
+    ]
+  },
+  "earthquakecompliance-ffff-cccc-aaaa-dddd": {
+    "name": "EarthquakeCompliance",
+    "schema_id": "earthquakecompliance-ffff-cccc-aaaa-dddd",
+    "fields": [
+      {
+        "name": "isCompliant",
+        "type": "boolean"
+      }
+    ]
+  },
+  "certification-aaaa-dddd-bbbb-eeee-1111": {
+    "name": "Certification",
+    "schema_id": "certification-aaaa-dddd-bbbb-eeee-1111",
+    "fields": [
+      {
+        "name": "certificationName",
+        "type": "string"
+      },
+      {
+        "name": "issueDate",
+        "type": "date"
+      }
+    ]
+  },
+  "listing-bbbb-eeee-cccc-ffff-2222": {
+    "name": "Listing",
+    "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+    "fields": [
+      {
+        "name": "listingType",
+        "type": "string"
+      },
+      {
+        "name": "isDirectOwner",
+        "type": "boolean"
+      }
+    ]
+  },
+  "agent-cccc-ffff-dddd-aaaa-3333": {
+    "name": "Agent",
+    "schema_id": "agent-cccc-ffff-dddd-aaaa-3333",
+    "fields": [
+      {
+        "name": "agentName",
+        "type": "string"
+      }
+    ]
+  },
+  "agency-dddd-aaaa-eeee-bbbb-4444": {
+    "name": "Agency",
+    "schema_id": "agency-dddd-aaaa-eeee-bbbb-4444",
+    "fields": [
+      {
+        "name": "agencyName",
+        "type": "string"
+      }
+    ]
+  },
+  "license-eeee-bbbb-ffff-cccc-5555": {
+    "name": "License",
+    "schema_id": "license-eeee-bbbb-ffff-cccc-5555",
+    "fields": [
+      {
+        "name": "licenseNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "owner-ffff-cccc-aaaa-dddd-6666": {
+    "name": "Owner",
+    "schema_id": "owner-ffff-cccc-aaaa-dddd-6666",
+    "fields": [
+      {
+        "name": "ownerName",
+        "type": "string"
+      }
+    ]
+  },
+  "unit-aaaa-dddd-bbbb-eeee-7777": {
+    "name": "Unit",
+    "schema_id": "unit-aaaa-dddd-bbbb-eeee-7777",
+    "fields": [
+      {
+        "name": "unitNumber",
+        "type": "string"
+      },
+      {
+        "name": "bedrooms",
+        "type": "integer"
+      },
+      {
+        "name": "bathrooms",
+        "type": "integer"
+      }
+    ]
+  },
+  "room-bbbb-eeee-cccc-ffff-8888": {
+    "name": "Room",
+    "schema_id": "room-bbbb-eeee-cccc-ffff-8888",
+    "fields": [
+      {
+        "name": "roomType",
+        "type": "string"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      }
+    ]
+  },
+  "feature-cccc-ffff-dddd-aaaa-9999": {
+    "name": "Feature",
+    "schema_id": "feature-cccc-ffff-dddd-aaaa-9999",
+    "fields": [
+      {
+        "name": "featureName",
+        "type": "string"
+      }
+    ]
+  },
+  "smarthome-dddd-aaaa-eeee-bbbb-aaaa": {
+    "name": "SmartHome",
+    "schema_id": "smarthome-dddd-aaaa-eeee-bbbb-aaaa",
+    "fields": [
+      {
+        "name": "hasSmartHome",
+        "type": "boolean"
+      }
+    ]
+  },
+  "system-eeee-bbbb-ffff-cccc-bbbb": {
+    "name": "System",
+    "schema_id": "system-eeee-bbbb-ffff-cccc-bbbb",
+    "fields": [
+      {
+        "name": "systemType",
+        "type": "string"
+      }
+    ]
+  },
+  "inspection-ffff-cccc-aaaa-dddd-cccc": {
+    "name": "Inspection",
+    "schema_id": "inspection-ffff-cccc-aaaa-dddd-cccc",
+    "fields": [
+      {
+        "name": "inspectionDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "inspector-aaaa-dddd-bbbb-eeee-dddd": {
+    "name": "Inspector",
+    "schema_id": "inspector-aaaa-dddd-bbbb-eeee-dddd",
+    "fields": [
+      {
+        "name": "inspectorName",
+        "type": "string"
+      }
+    ]
+  },
+  "report-bbbb-eeee-cccc-ffff-eeee": {
+    "name": "Report",
+    "schema_id": "report-bbbb-eeee-cccc-ffff-eeee",
+    "fields": [
+      {
+        "name": "reportSummary",
+        "type": "string"
+      }
+    ]
+  },
+  "financialinfo-cccc-ffff-dddd-aaaa-ffff": {
+    "name": "FinancialInfo",
+    "schema_id": "financialinfo-cccc-ffff-dddd-aaaa-ffff",
+    "fields": [
+      {
+        "name": "estimatedValue",
+        "type": "float"
+      }
+    ]
+  },
+  "mortgageoption-dddd-aaaa-eeee-bbbb-1111": {
+    "name": "MortgageOption",
+    "schema_id": "mortgageoption-dddd-aaaa-eeee-bbbb-1111",
+    "fields": [
+      {
+        "name": "interestRate",
+        "type": "float"
+      },
+      {
+        "name": "term",
+        "type": "integer"
+      },
+      {
+        "name": "preApproved",
+        "type": "boolean"
+      }
+    ]
+  },
+  "bank-eeee-bbbb-ffff-cccc-2222": {
+    "name": "Bank",
+    "schema_id": "bank-eeee-bbbb-ffff-cccc-2222",
+    "fields": [
+      {
+        "name": "bankName",
+        "type": "string"
+      }
+    ]
+  },
+  "country-ffff-cccc-aaaa-dddd-3333": {
+    "name": "Country",
+    "schema_id": "country-ffff-cccc-aaaa-dddd-3333",
+    "fields": [
+      {
+        "name": "countryName",
+        "type": "string"
+      }
+    ]
+  },
+  "valuation-aaaa-dddd-bbbb-eeee-4444": {
+    "name": "Valuation",
+    "schema_id": "valuation-aaaa-dddd-bbbb-eeee-4444",
+    "fields": [
+      {
+        "name": "valuationDate",
+        "type": "date"
+      },
+      {
+        "name": "valuationAmount",
+        "type": "float"
+      }
+    ]
+  },
+  "appraiser-bbbb-eeee-cccc-ffff-5555": {
+    "name": "Appraiser",
+    "schema_id": "appraiser-bbbb-eeee-cccc-ffff-5555",
+    "fields": [
+      {
+        "name": "appraiserName",
+        "type": "string"
+      }
+    ]
+  },
+  "legaldocument-cccc-ffff-dddd-aaaa-6666": {
+    "name": "LegalDocument",
+    "schema_id": "legaldocument-cccc-ffff-dddd-aaaa-6666",
+    "fields": [
+      {
+        "name": "documentType",
+        "type": "string"
+      },
+      {
+        "name": "issueDate",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "lawyer-dddd-aaaa-eeee-bbbb-7777": {
+    "name": "Lawyer",
+    "schema_id": "lawyer-dddd-aaaa-eeee-bbbb-7777",
+    "fields": [
+      {
+        "name": "lawyerName",
+        "type": "string"
+      }
+    ]
+  },
+  "titledeed-eeee-bbbb-ffff-cccc-8888": {
+    "name": "TitleDeed",
+    "schema_id": "titledeed-eeee-bbbb-ffff-cccc-8888",
+    "fields": [
+      {
+        "name": "deedNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "registry-ffff-cccc-aaaa-dddd-9999": {
+    "name": "Registry",
+    "schema_id": "registry-ffff-cccc-aaaa-dddd-9999",
+    "fields": [
+      {
+        "name": "registryName",
+        "type": "string"
+      }
+    ]
+  },
+  "investment-aaaa-dddd-bbbb-eeee-aaaa-1": {
+    "name": "Investment",
+    "schema_id": "investment-aaaa-dddd-bbbb-eeee-aaaa-1",
+    "fields": [
+      {
+        "name": "rentalYield",
+        "type": "float"
+      }
+    ]
+  },
+  "rentalhistory-bbbb-eeee-cccc-ffff-bbbb-1": {
+    "name": "RentalHistory",
+    "schema_id": "rentalhistory-bbbb-eeee-cccc-ffff-bbbb-1",
+    "fields": [
+      {
+        "name": "rentalPeriod",
+        "type": "string"
+      },
+      {
+        "name": "monthlyRent",
+        "type": "float"
+      }
+    ]
+  },
+  "tenant-cccc-ffff-dddd-aaaa-cccc-1": {
+    "name": "Tenant",
+    "schema_id": "tenant-cccc-ffff-dddd-aaaa-cccc-1",
+    "fields": [
+      {
+        "name": "tenantName",
+        "type": "string"
+      }
+    ]
+  },
+  "taxinfo-dddd-aaaa-eeee-bbbb-dddd-1": {
+    "name": "TaxInfo",
+    "schema_id": "taxinfo-dddd-aaaa-eeee-bbbb-dddd-1",
+    "fields": [
+      {
+        "name": "annualTax",
+        "type": "float"
+      }
+    ]
+  }
+}

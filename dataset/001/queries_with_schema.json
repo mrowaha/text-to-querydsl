@@ -1,0 +1,47 @@
+{
+  "query_001": {
+    "original_query": "Show all orders with status shipped",
+    "canonical_intents": [
+      "Find all orders where status equals \"shipped\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"status\",\n      \"value\": \"shipped\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Orders placed today",
+    "canonical_intents": [
+      "Find orders where the placedAt date is today"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"eq\": {\n      \"field\": \"placedAt\",\n      \"value\": {\n        \"currentDate\": {}\n      }\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Orders placed after January 1st 2024",
+    "canonical_intents": [
+      "Find orders where placedAt is after January 1st, 2024"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"placedAt\",\n      \"value\": \"2024-01-01T00:00:00Z\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Orders made by customers with a Gmail email",
+    "canonical_intents": [
+      "Find orders where the customer's email address contains \"gmail.com\""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {\n        \"containsIgnoreCase\": {\n          \"field\": \"email\",\n          \"value\": \"gmail\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Orders that have at least one item",
+    "canonical_intents": [
+      "Find all orders that have at least one order item"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"OrderItem\": {\n      \"queryDsl\": {},\n      \"relations\": {}\n    }\n  }\n}"
+    ]
+  }
+}

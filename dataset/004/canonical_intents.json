@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find appointments where appointmentDate is today"
+  ],
+  "query_002": [
+    "Find appointments where status equals \"confirmed\""
+  ],
+  "query_003": [
+    "Find appointments where the patient's age is greater than 60"
+  ],
+  "query_004": [
+    "Find appointments where the doctor's specialty is cardiologist"
+  ],
+  "query_005": [
+    "Find appointments at hospitals located in Ankara"
+  ]
+}

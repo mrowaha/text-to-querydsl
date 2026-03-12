@@ -1,0 +1,579 @@
+{
+  "patient-root-1111-2222-3333-4444": {
+    "name": "Patient",
+    "schema_id": "patient-root-1111-2222-3333-4444",
+    "root": true,
+    "hierarchy": {
+      "name": "Patient",
+      "type": "object",
+      "schema_id": "patient-root-1111-2222-3333-4444",
+      "children": [
+        {
+          "name": "Admission",
+          "type": "array",
+          "schema_id": "admission-2222-3333-4444-5555",
+          "children": [
+            {
+              "name": "Department",
+              "type": "object",
+              "schema_id": "department-3333-4444-5555-6666",
+              "children": [
+                {
+                  "name": "Hospital",
+                  "type": "object",
+                  "schema_id": "hospital-4444-5555-6666-7777",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "object",
+                      "schema_id": "city-5555-6666-7777-8888",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "AttendingDoctor",
+              "type": "object",
+              "schema_id": "doctor-6666-7777-8888-9999",
+              "children": [
+                {
+                  "name": "Specialization",
+                  "type": "object",
+                  "schema_id": "specialization-7777-8888-9999-aaaa",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Room",
+              "type": "object",
+              "schema_id": "room-8888-9999-aaaa-bbbb",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Diagnosis",
+          "type": "array",
+          "schema_id": "diagnosis-9999-aaaa-bbbb-cccc",
+          "children": [
+            {
+              "name": "Disease",
+              "type": "object",
+              "schema_id": "disease-aaaa-bbbb-cccc-dddd",
+              "children": []
+            },
+            {
+              "name": "DiagnosingDoctor",
+              "type": "object",
+              "schema_id": "doctor-6666-7777-8888-9999",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Prescription",
+          "type": "array",
+          "schema_id": "prescription-bbbb-cccc-dddd-eeee",
+          "children": [
+            {
+              "name": "Medication",
+              "type": "object",
+              "schema_id": "medication-cccc-dddd-eeee-ffff",
+              "children": [
+                {
+                  "name": "Pharmacy",
+                  "type": "object",
+                  "schema_id": "pharmacy-dddd-eeee-ffff-aaaa",
+                  "children": []
+                },
+                {
+                  "name": "Manufacturer",
+                  "type": "object",
+                  "schema_id": "manufacturer-eeee-ffff-aaaa-bbbb",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LabTest",
+          "type": "array",
+          "schema_id": "labtest-ffff-aaaa-bbbb-cccc",
+          "children": [
+            {
+              "name": "TestType",
+              "type": "object",
+              "schema_id": "testtype-aaaa-bbbb-cccc-dddd",
+              "children": []
+            },
+            {
+              "name": "Laboratory",
+              "type": "object",
+              "schema_id": "laboratory-bbbb-cccc-dddd-eeee",
+              "children": [
+                {
+                  "name": "Technician",
+                  "type": "object",
+                  "schema_id": "technician-cccc-dddd-eeee-ffff",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Surgery",
+          "type": "array",
+          "schema_id": "surgery-dddd-eeee-ffff-1111",
+          "children": [
+            {
+              "name": "Surgeon",
+              "type": "object",
+              "schema_id": "surgeon-eeee-ffff-1111-2222",
+              "children": [
+                {
+                  "name": "Specialization",
+                  "type": "object",
+                  "schema_id": "specialization-7777-8888-9999-aaaa",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "OperatingRoom",
+              "type": "object",
+              "schema_id": "operatingroom-ffff-1111-2222-3333",
+              "children": [
+                {
+                  "name": "Hospital",
+                  "type": "object",
+                  "schema_id": "hospital-4444-5555-6666-7777",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Anesthesiologist",
+              "type": "object",
+              "schema_id": "anesthesiologist-1111-2222-3333-4444",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Insurance",
+          "type": "object",
+          "schema_id": "insurance-2222-3333-4444-5555",
+          "children": [
+            {
+              "name": "Provider",
+              "type": "object",
+              "schema_id": "provider-3333-4444-5555-6666",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "MedicalHistory",
+          "type": "array",
+          "schema_id": "medicalhistory-4444-5555-6666-7777",
+          "children": [
+            {
+              "name": "PreviousTreatment",
+              "type": "object",
+              "schema_id": "previoustreatment-5555-6666-7777-8888",
+              "children": [
+                {
+                  "name": "TreatingDoctor",
+                  "type": "object",
+                  "schema_id": "doctor-6666-7777-8888-9999",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Allergy",
+          "type": "array",
+          "schema_id": "allergy-6666-7777-8888-9999",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "name": "firstName",
+        "type": "string"
+      },
+      {
+        "name": "lastName",
+        "type": "string"
+      },
+      {
+        "name": "dateOfBirth",
+        "type": "date"
+      },
+      {
+        "name": "bloodType",
+        "type": "string"
+      },
+      {
+        "name": "gender",
+        "type": "string"
+      }
+    ]
+  },
+  "admission-2222-3333-4444-5555": {
+    "name": "Admission",
+    "schema_id": "admission-2222-3333-4444-5555",
+    "fields": [
+      {
+        "name": "admissionDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dischargeDate",
+        "type": "datetime"
+      },
+      {
+        "name": "admissionType",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "department-3333-4444-5555-6666": {
+    "name": "Department",
+    "schema_id": "department-3333-4444-5555-6666",
+    "fields": [
+      {
+        "name": "departmentName",
+        "type": "string"
+      },
+      {
+        "name": "floor",
+        "type": "integer"
+      }
+    ]
+  },
+  "hospital-4444-5555-6666-7777": {
+    "name": "Hospital",
+    "schema_id": "hospital-4444-5555-6666-7777",
+    "fields": [
+      {
+        "name": "hospitalName",
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "type": "string"
+      }
+    ]
+  },
+  "city-5555-6666-7777-8888": {
+    "name": "City",
+    "schema_id": "city-5555-6666-7777-8888",
+    "fields": [
+      {
+        "name": "cityName",
+        "type": "string"
+      }
+    ]
+  },
+  "doctor-6666-7777-8888-9999": {
+    "name": "AttendingDoctor",
+    "schema_id": "doctor-6666-7777-8888-9999",
+    "fields": [
+      {
+        "name": "doctorName",
+        "type": "string"
+      },
+      {
+        "name": "licenseNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "specialization-7777-8888-9999-aaaa": {
+    "name": "Specialization",
+    "schema_id": "specialization-7777-8888-9999-aaaa",
+    "fields": [
+      {
+        "name": "specializationName",
+        "type": "string"
+      }
+    ]
+  },
+  "room-8888-9999-aaaa-bbbb": {
+    "name": "Room",
+    "schema_id": "room-8888-9999-aaaa-bbbb",
+    "fields": [
+      {
+        "name": "roomNumber",
+        "type": "string"
+      },
+      {
+        "name": "roomType",
+        "type": "string"
+      }
+    ]
+  },
+  "diagnosis-9999-aaaa-bbbb-cccc": {
+    "name": "Diagnosis",
+    "schema_id": "diagnosis-9999-aaaa-bbbb-cccc",
+    "fields": [
+      {
+        "name": "diagnosisDate",
+        "type": "datetime"
+      },
+      {
+        "name": "severity",
+        "type": "string"
+      }
+    ]
+  },
+  "disease-aaaa-bbbb-cccc-dddd": {
+    "name": "Disease",
+    "schema_id": "disease-aaaa-bbbb-cccc-dddd",
+    "fields": [
+      {
+        "name": "diseaseName",
+        "type": "string"
+      },
+      {
+        "name": "icdCode",
+        "type": "string"
+      }
+    ]
+  },
+  "prescription-bbbb-cccc-dddd-eeee": {
+    "name": "Prescription",
+    "schema_id": "prescription-bbbb-cccc-dddd-eeee",
+    "fields": [
+      {
+        "name": "prescriptionDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dosage",
+        "type": "string"
+      },
+      {
+        "name": "duration",
+        "type": "string"
+      }
+    ]
+  },
+  "medication-cccc-dddd-eeee-ffff": {
+    "name": "Medication",
+    "schema_id": "medication-cccc-dddd-eeee-ffff",
+    "fields": [
+      {
+        "name": "medicationName",
+        "type": "string"
+      },
+      {
+        "name": "activeIngredient",
+        "type": "string"
+      }
+    ]
+  },
+  "pharmacy-dddd-eeee-ffff-aaaa": {
+    "name": "Pharmacy",
+    "schema_id": "pharmacy-dddd-eeee-ffff-aaaa",
+    "fields": [
+      {
+        "name": "pharmacyName",
+        "type": "string"
+      }
+    ]
+  },
+  "manufacturer-eeee-ffff-aaaa-bbbb": {
+    "name": "Manufacturer",
+    "schema_id": "manufacturer-eeee-ffff-aaaa-bbbb",
+    "fields": [
+      {
+        "name": "manufacturerName",
+        "type": "string"
+      },
+      {
+        "name": "country",
+        "type": "string"
+      }
+    ]
+  },
+  "labtest-ffff-aaaa-bbbb-cccc": {
+    "name": "LabTest",
+    "schema_id": "labtest-ffff-aaaa-bbbb-cccc",
+    "fields": [
+      {
+        "name": "testDate",
+        "type": "datetime"
+      },
+      {
+        "name": "result",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ]
+  },
+  "testtype-aaaa-bbbb-cccc-dddd": {
+    "name": "TestType",
+    "schema_id": "testtype-aaaa-bbbb-cccc-dddd",
+    "fields": [
+      {
+        "name": "testName",
+        "type": "string"
+      }
+    ]
+  },
+  "laboratory-bbbb-cccc-dddd-eeee": {
+    "name": "Laboratory",
+    "schema_id": "laboratory-bbbb-cccc-dddd-eeee",
+    "fields": [
+      {
+        "name": "labName",
+        "type": "string"
+      }
+    ]
+  },
+  "technician-cccc-dddd-eeee-ffff": {
+    "name": "Technician",
+    "schema_id": "technician-cccc-dddd-eeee-ffff",
+    "fields": [
+      {
+        "name": "technicianName",
+        "type": "string"
+      }
+    ]
+  },
+  "surgery-dddd-eeee-ffff-1111": {
+    "name": "Surgery",
+    "schema_id": "surgery-dddd-eeee-ffff-1111",
+    "fields": [
+      {
+        "name": "surgeryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "surgeryType",
+        "type": "string"
+      },
+      {
+        "name": "duration",
+        "type": "integer"
+      }
+    ]
+  },
+  "surgeon-eeee-ffff-1111-2222": {
+    "name": "Surgeon",
+    "schema_id": "surgeon-eeee-ffff-1111-2222",
+    "fields": [
+      {
+        "name": "surgeonName",
+        "type": "string"
+      }
+    ]
+  },
+  "operatingroom-ffff-1111-2222-3333": {
+    "name": "OperatingRoom",
+    "schema_id": "operatingroom-ffff-1111-2222-3333",
+    "fields": [
+      {
+        "name": "roomNumber",
+        "type": "string"
+      }
+    ]
+  },
+  "anesthesiologist-1111-2222-3333-4444": {
+    "name": "Anesthesiologist",
+    "schema_id": "anesthesiologist-1111-2222-3333-4444",
+    "fields": [
+      {
+        "name": "anesthesiologistName",
+        "type": "string"
+      }
+    ]
+  },
+  "insurance-2222-3333-4444-5555": {
+    "name": "Insurance",
+    "schema_id": "insurance-2222-3333-4444-5555",
+    "fields": [
+      {
+        "name": "policyNumber",
+        "type": "string"
+      },
+      {
+        "name": "coverageAmount",
+        "type": "float"
+      }
+    ]
+  },
+  "provider-3333-4444-5555-6666": {
+    "name": "Provider",
+    "schema_id": "provider-3333-4444-5555-6666",
+    "fields": [
+      {
+        "name": "providerName",
+        "type": "string"
+      }
+    ]
+  },
+  "medicalhistory-4444-5555-6666-7777": {
+    "name": "MedicalHistory",
+    "schema_id": "medicalhistory-4444-5555-6666-7777",
+    "fields": [
+      {
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "name": "recordDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "previoustreatment-5555-6666-7777-8888": {
+    "name": "PreviousTreatment",
+    "schema_id": "previoustreatment-5555-6666-7777-8888",
+    "fields": [
+      {
+        "name": "treatmentType",
+        "type": "string"
+      },
+      {
+        "name": "treatmentDate",
+        "type": "datetime"
+      }
+    ]
+  },
+  "allergy-6666-7777-8888-9999": {
+    "name": "Allergy",
+    "schema_id": "allergy-6666-7777-8888-9999",
+    "fields": [
+      {
+        "name": "allergen",
+        "type": "string"
+      },
+      {
+        "name": "severity",
+        "type": "string"
+      }
+    ]
+  }
+}

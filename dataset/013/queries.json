@@ -1,0 +1,231 @@
+{
+  "query_001": {
+    "query": "Find all books borrowed in the last month",
+    "pruned_schema": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "fields": [],
+      "children": [
+        {
+          "name": "Loan",
+          "type": "array",
+          "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+          "fields": [
+            {
+              "name": "loanDate",
+              "type": "datetime"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Loan": {
+          "queryDsl": {
+            "gt": {
+              "field": "loanDate",
+              "value": {
+                "subtract": [
+                  {
+                    "currentDate": {}
+                  },
+                  30
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show books written by Turkish authors",
+    "pruned_schema": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "fields": [],
+      "children": [
+        {
+          "name": "Author",
+          "type": "array",
+          "schema_id": "author-bbbb-2222-cccc-3333",
+          "fields": [],
+          "children": [
+            {
+              "name": "Nationality",
+              "type": "object",
+              "schema_id": "nationality-cccc-3333-dddd-4444",
+              "fields": [
+                {
+                  "name": "countryName",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Author": {
+          "queryDsl": {},
+          "relations": {
+            "Nationality": {
+              "queryDsl": {
+                "eq": {
+                  "field": "countryName",
+                  "value": "Turkey"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Find overdue book loans",
+    "pruned_schema": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "fields": [],
+      "children": [
+        {
+          "name": "Loan",
+          "type": "array",
+          "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+          "fields": [
+            {
+              "name": "dueDate",
+              "type": "datetime"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Loan": {
+          "queryDsl": {
+            "lt": {
+              "field": "dueDate",
+              "value": {
+                "currentDate": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Books in Science Fiction category published after 2020",
+    "pruned_schema": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "fields": [
+        {
+          "name": "publicationYear",
+          "type": "integer"
+        }
+      ],
+      "children": [
+        {
+          "name": "Category",
+          "type": "object",
+          "schema_id": "category-bbbb-8888-cccc-9999",
+          "fields": [
+            {
+              "name": "categoryName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "publicationYear",
+          "value": 2020
+        }
+      },
+      "relations": {
+        "Category": {
+          "queryDsl": {
+            "eq": {
+              "field": "categoryName",
+              "value": "Science Fiction"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show members with more than 5 active loans",
+    "pruned_schema": {
+      "name": "Book",
+      "type": "object",
+      "schema_id": "book-root-aaaa-1111-bbbb-2222",
+      "fields": [],
+      "children": [
+        {
+          "name": "Loan",
+          "type": "array",
+          "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+          "fields": [
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "children": [
+            {
+              "name": "Member",
+              "type": "object",
+              "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+              "fields": [
+                {
+                  "name": "memberId",
+                  "type": "string"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Loan": {
+          "queryDsl": {
+            "eq": {
+              "field": "status",
+              "value": "active"
+            }
+          }
+        }
+      }
+    }
+  }
+}

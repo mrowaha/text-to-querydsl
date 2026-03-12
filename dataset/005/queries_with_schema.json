@@ -1,0 +1,57 @@
+{
+  "query_001": {
+    "original_query": "Show me orders shipped from Germany",
+    "canonical_intents": [
+      ""
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"contains\": {\n      \"field\": \"shippingAddress\",\n      \"value\": \"Germany\"\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_002": {
+    "original_query": "Show me orders from Germany",
+    "canonical_intents": [
+      "Show orders where the shipping address is in Germany",
+      "Show orders where the customer's country is Germany"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"country\",\n          \"value\": \"Germany\"\n        }\n      }\n    }\n  }\n}",
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"Customer\": {\n      \"queryDsl\": {\n        \"eq\": {\n          \"field\": \"country\",\n          \"value\": \"Germany\"\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_003": {
+    "original_query": "Show me expensive orders",
+    "canonical_intents": [
+      "Show me orders with high total amount",
+      "Show me orders containing expensive products",
+      "Show me orders with high-value order items (quantity \u00d7 price)"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  },
+  "query_004": {
+    "original_query": "Show me orders with electronics",
+    "canonical_intents": [
+      "Find orders that contain products in the electronics category"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {},\n  \"relations\": {\n    \"OrderItem\": {\n      \"queryDsl\": {\n        \"exists\": {\n          \"relation\": \"Product\",\n          \"queryDsl\": {\n            \"eq\": {\n              \"field\": \"category\",\n              \"value\": \"electronics\"\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    ]
+  },
+  "query_005": {
+    "original_query": "Show me large orders",
+    "canonical_intents": [
+      "Show me orders with high total amounts",
+      "Show me orders with many items",
+      "Show me orders containing expensive products"
+    ],
+    "canonical_queries": [
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}",
+      "{\n  \"queryDsl\": {\n    \"gt\": {\n      \"field\": \"totalAmount\",\n      \"value\": 1000\n    }\n  },\n  \"relations\": {}\n}"
+    ]
+  }
+}

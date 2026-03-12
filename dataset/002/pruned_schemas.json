@@ -1,0 +1,144 @@
+{
+  "query_001": {
+    "name": "Review",
+    "type": "object",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "Review",
+    "type": "object",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Review",
+    "type": "object",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Review",
+    "type": "object",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Product",
+        "type": "object",
+        "schema_id": "22222222-aaaa-bbbb-cccc-222222222222",
+        "fields": [
+          {
+            "name": "productName",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          }
+        ],
+        "children": []
+      },
+      {
+        "name": "Customer",
+        "type": "object",
+        "schema_id": "44444444-aaaa-bbbb-cccc-444444444444",
+        "fields": [
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Review",
+    "type": "object",
+    "schema_id": "11111111-aaaa-bbbb-cccc-111111111111",
+    "fields": [
+      {
+        "name": "rating",
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "type": "string"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Customer",
+        "type": "object",
+        "schema_id": "44444444-aaaa-bbbb-cccc-444444444444",
+        "fields": [
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

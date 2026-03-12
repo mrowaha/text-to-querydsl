@@ -1,0 +1,146 @@
+{
+  "query_001": {
+    "query": "Shipments scheduled for today",
+    "pruned_schema": {
+      "name": "Shipment",
+      "type": "object",
+      "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "scheduled"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Shipments with status delivered",
+    "pruned_schema": {
+      "name": "Shipment",
+      "type": "object",
+      "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "delivered"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Shipments to addresses in Istanbul",
+    "pruned_schema": {
+      "name": "Shipment",
+      "type": "object",
+      "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+      "fields": [],
+      "children": [
+        {
+          "name": "Address",
+          "type": "object",
+          "schema_id": "3333cccc-4444-dddd-5555-eeeeffffaaaa",
+          "fields": [
+            {
+              "name": "city",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Address": {
+          "queryDsl": {
+            "eq": {
+              "field": "city",
+              "value": "Istanbul"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Shipments using express delivery",
+    "pruned_schema": {
+      "name": "Shipment",
+      "type": "object",
+      "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+      "fields": [
+        {
+          "name": "deliveryType",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "deliveryType",
+          "value": "express"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_005": {
+    "query": "Shipments for orders over 500 lira",
+    "pruned_schema": {
+      "name": "Shipment",
+      "type": "object",
+      "schema_id": "1111aaaa-2222-bbbb-3333-ccccddddeeee",
+      "fields": [],
+      "children": [
+        {
+          "name": "Order",
+          "type": "object",
+          "schema_id": "2222bbbb-3333-cccc-4444-ddddeeeeffff",
+          "fields": [
+            {
+              "name": "orderTotal",
+              "type": "float"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Order": {
+          "queryDsl": {
+            "gt": {
+              "field": "orderTotal",
+              "value": 500
+            }
+          }
+        }
+      }
+    }
+  }
+}

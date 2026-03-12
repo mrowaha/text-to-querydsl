@@ -1,0 +1,335 @@
+{
+  "query_001": {
+    "name": "Book",
+    "type": "object",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Loan",
+        "type": "array",
+        "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+        "fields": [
+          {
+            "name": "loanDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dueDate",
+            "type": "datetime"
+          },
+          {
+            "name": "returnDate",
+            "type": "datetime"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Book",
+    "type": "object",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Author",
+        "type": "array",
+        "schema_id": "author-bbbb-2222-cccc-3333",
+        "fields": [
+          {
+            "name": "authorName",
+            "type": "string"
+          },
+          {
+            "name": "birthYear",
+            "type": "integer"
+          }
+        ],
+        "children": [
+          {
+            "name": "Nationality",
+            "type": "object",
+            "schema_id": "nationality-cccc-3333-dddd-4444",
+            "fields": [
+              {
+                "name": "countryName",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Book",
+    "type": "object",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Loan",
+        "type": "array",
+        "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+        "fields": [
+          {
+            "name": "loanDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dueDate",
+            "type": "datetime"
+          },
+          {
+            "name": "returnDate",
+            "type": "datetime"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Member",
+            "type": "object",
+            "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+            "fields": [
+              {
+                "name": "memberId",
+                "type": "string"
+              },
+              {
+                "name": "memberName",
+                "type": "string"
+              },
+              {
+                "name": "email",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Book",
+    "type": "object",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Category",
+        "type": "object",
+        "schema_id": "category-bbbb-8888-cccc-9999",
+        "fields": [
+          {
+            "name": "categoryName",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "ParentCategory",
+            "type": "object",
+            "schema_id": "parentcategory-cccc-9999-dddd-aaaa",
+            "fields": [
+              {
+                "name": "parentCategoryName",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Book",
+    "type": "object",
+    "schema_id": "book-root-aaaa-1111-bbbb-2222",
+    "fields": [
+      {
+        "name": "isbn",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "publicationYear",
+        "type": "integer"
+      },
+      {
+        "name": "pageCount",
+        "type": "integer"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "acquisitionDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Loan",
+        "type": "array",
+        "schema_id": "loan-dddd-aaaa-eeee-bbbb-1111",
+        "fields": [
+          {
+            "name": "loanDate",
+            "type": "datetime"
+          },
+          {
+            "name": "dueDate",
+            "type": "datetime"
+          },
+          {
+            "name": "returnDate",
+            "type": "datetime"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Member",
+            "type": "object",
+            "schema_id": "member-eeee-bbbb-ffff-cccc-2222",
+            "fields": [
+              {
+                "name": "memberId",
+                "type": "string"
+              },
+              {
+                "name": "memberName",
+                "type": "string"
+              },
+              {
+                "name": "email",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

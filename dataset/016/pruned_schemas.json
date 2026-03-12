@@ -1,0 +1,350 @@
+{
+  "query_001": {
+    "name": "Property",
+    "type": "object",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Location",
+        "type": "object",
+        "schema_id": "location-2222-bbbb-3333-cccc",
+        "fields": [
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "coordinates",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Neighborhood",
+            "type": "object",
+            "schema_id": "neighborhood-3333-cccc-4444-dddd",
+            "fields": [
+              {
+                "name": "neighborhoodName",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "District",
+                "type": "object",
+                "schema_id": "district-4444-dddd-5555-eeee",
+                "fields": [
+                  {
+                    "name": "districtName",
+                    "type": "string"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "City",
+                    "type": "object",
+                    "schema_id": "city-5555-eeee-6666-ffff",
+                    "fields": [
+                      {
+                        "name": "cityName",
+                        "type": "string"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "Province",
+                        "type": "object",
+                        "schema_id": "province-6666-ffff-7777-aaaa",
+                        "fields": [
+                          {
+                            "name": "provinceName",
+                            "type": "string"
+                          }
+                        ],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Listing",
+        "type": "object",
+        "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+        "fields": [
+          {
+            "name": "listingType",
+            "type": "string"
+          },
+          {
+            "name": "isDirectOwner",
+            "type": "boolean"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Property",
+    "type": "object",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Unit",
+        "type": "object",
+        "schema_id": "unit-aaaa-dddd-bbbb-eeee-7777",
+        "fields": [
+          {
+            "name": "unitNumber",
+            "type": "string"
+          },
+          {
+            "name": "bedrooms",
+            "type": "integer"
+          },
+          {
+            "name": "bathrooms",
+            "type": "integer"
+          }
+        ],
+        "children": [
+          {
+            "name": "Feature",
+            "type": "array",
+            "schema_id": "feature-cccc-ffff-dddd-aaaa-9999",
+            "fields": [
+              {
+                "name": "featureName",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Property",
+    "type": "object",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Property",
+    "type": "object",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Listing",
+        "type": "object",
+        "schema_id": "listing-bbbb-eeee-cccc-ffff-2222",
+        "fields": [
+          {
+            "name": "listingType",
+            "type": "string"
+          },
+          {
+            "name": "isDirectOwner",
+            "type": "boolean"
+          }
+        ],
+        "children": [
+          {
+            "name": "Agent",
+            "type": "object",
+            "schema_id": "agent-cccc-ffff-dddd-aaaa-3333",
+            "fields": [
+              {
+                "name": "agentName",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Certification",
+                "type": "array",
+                "schema_id": "certification-aaaa-dddd-bbbb-eeee-1111",
+                "fields": [
+                  {
+                    "name": "certificationName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "issueDate",
+                    "type": "date"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Property",
+    "type": "object",
+    "schema_id": "property-root-1111-aaaa-2222-bbbb",
+    "fields": [
+      {
+        "name": "propertyId",
+        "type": "string"
+      },
+      {
+        "name": "propertyType",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "area",
+        "type": "float"
+      },
+      {
+        "name": "listingDate",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Building",
+        "type": "object",
+        "schema_id": "building-8888-bbbb-9999-cccc",
+        "fields": [
+          {
+            "name": "buildingName",
+            "type": "string"
+          },
+          {
+            "name": "constructionYear",
+            "type": "integer"
+          },
+          {
+            "name": "floors",
+            "type": "integer"
+          }
+        ],
+        "children": [
+          {
+            "name": "BuildingPermit",
+            "type": "array",
+            "schema_id": "buildingpermit-cccc-ffff-dddd-aaaa",
+            "fields": [
+              {
+                "name": "permitNumber",
+                "type": "string"
+              },
+              {
+                "name": "approvalDate",
+                "type": "date"
+              },
+              {
+                "name": "status",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

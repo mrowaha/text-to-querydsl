@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find all projects where the status is \"in progress\""
+  ],
+  "query_002": [
+    "Find projects where the startDate is in January 2025"
+  ],
+  "query_003": [
+    "Find all projects where the budget is greater than 100000 dollars"
+  ],
+  "query_004": [
+    "Find all projects where the project manager's name is Sarah Johnson"
+  ],
+  "query_005": [
+    "Find projects where the associated team has teamName equal to \"Engineering\""
+  ]
+}

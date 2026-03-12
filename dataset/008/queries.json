@@ -1,0 +1,139 @@
+{
+  "query_001": {
+    "query": "Invoices with status paid",
+    "pruned_schema": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "paid"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Invoices issued in December 2024",
+    "pruned_schema": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "fields": [
+        {
+          "name": "invoiceDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "between": {
+          "field": "invoiceDate",
+          "value": [
+            "2024-12-01T00:00:00Z",
+            "2024-12-31T23:59:59Z"
+          ]
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Invoices for amounts over 1000 lira",
+    "pruned_schema": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "fields": [
+        {
+          "name": "totalAmount",
+          "type": "float"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "totalAmount",
+          "value": 1000
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Invoices for customers in Ankara",
+    "pruned_schema": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "ffff2222-aaaa-3333-bbbb-444455556666",
+          "fields": [
+            {
+              "name": "city",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Customer": {
+          "queryDsl": {
+            "eq": {
+              "field": "city",
+              "value": "Ankara"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Invoices that are overdue",
+    "pruned_schema": {
+      "name": "Invoice",
+      "type": "object",
+      "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+      "fields": [
+        {
+          "name": "dueDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "lt": {
+          "field": "dueDate",
+          "value": {
+            "currentDate": {}
+          }
+        }
+      },
+      "relations": {}
+    }
+  }
+}

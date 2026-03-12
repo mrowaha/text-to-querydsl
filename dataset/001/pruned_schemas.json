@@ -1,0 +1,140 @@
+{
+  "query_001": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Customer",
+        "type": "object",
+        "schema_id": "f1e2d3c4-b5a6-7b8c-9d0e-f1a2b3c4d5e6",
+        "fields": [
+          {
+            "name": "firstName",
+            "type": "string"
+          },
+          {
+            "name": "lastName",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Order",
+    "type": "object",
+    "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+    "fields": [
+      {
+        "name": "placedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "shippedAt",
+        "type": "datetime"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "OrderItem",
+        "type": "array",
+        "schema_id": "a1c2b3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6",
+        "fields": [
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "price",
+            "type": "float"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

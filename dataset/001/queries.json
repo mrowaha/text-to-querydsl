@@ -1,0 +1,138 @@
+{
+  "query_001": {
+    "query": "Show all orders with status shipped",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "fields": [
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "status",
+          "value": "shipped"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Orders placed today",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "fields": [
+        {
+          "name": "placedAt",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "eq": {
+          "field": "placedAt",
+          "value": {
+            "currentDate": {}
+          }
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_003": {
+    "query": "Orders placed after January 1st 2024",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "fields": [
+        {
+          "name": "placedAt",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "placedAt",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Orders made by customers with a Gmail email",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "fields": [],
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "f1e2d3c4-b5a6-7b8c-9d0e-f1a2b3c4d5e6",
+          "fields": [
+            {
+              "name": "email",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Customer": {
+          "queryDsl": {
+            "endsWithIgnoreCase": {
+              "field": "email",
+              "value": "@gmail.com"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Orders that have at least one item",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "fb5673b4-f4d3-4aea-8ed0-a7e98f7da413",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "a1c2b3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6",
+          "fields": [],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {}
+        }
+      }
+    }
+  }
+}

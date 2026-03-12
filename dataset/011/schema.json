@@ -1,0 +1,92 @@
+{
+  "aaaa1111-bbbb-2222-cccc-333344445555": {
+    "name": "InventoryItem",
+    "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+    "root": true,
+    "hierarchy": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "children": [
+        {
+          "name": "Warehouse",
+          "type": "object",
+          "schema_id": "bbbb2222-cccc-3333-dddd-444455556666",
+          "children": []
+        },
+        {
+          "name": "Supplier",
+          "type": "object",
+          "schema_id": "cccc3333-dddd-4444-eeee-555566667777",
+          "children": []
+        },
+        {
+          "name": "Category",
+          "type": "object",
+          "schema_id": "dddd4444-eeee-5555-ffff-666677778888",
+          "children": []
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "itemName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "expiryDate",
+        "type": "datetime"
+      },
+      {
+        "name": "addedDate",
+        "type": "datetime"
+      },
+      {
+        "name": "unitValue",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "reservedQuantity",
+        "type": "integer"
+      }
+    ]
+  },
+  "bbbb2222-cccc-3333-dddd-444455556666": {
+    "name": "Warehouse",
+    "schema_id": "bbbb2222-cccc-3333-dddd-444455556666",
+    "fields": [
+      {
+        "name": "warehouseName",
+        "type": "string"
+      }
+    ]
+  },
+  "cccc3333-dddd-4444-eeee-555566667777": {
+    "name": "Supplier",
+    "schema_id": "cccc3333-dddd-4444-eeee-555566667777",
+    "fields": [
+      {
+        "name": "supplierName",
+        "type": "string"
+      }
+    ]
+  },
+  "dddd4444-eeee-5555-ffff-666677778888": {
+    "name": "Category",
+    "schema_id": "dddd4444-eeee-5555-ffff-666677778888",
+    "fields": [
+      {
+        "name": "categoryName",
+        "type": "string"
+      }
+    ]
+  }
+}

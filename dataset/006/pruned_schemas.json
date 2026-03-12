@@ -1,0 +1,193 @@
+{
+  "query_001": {
+    "name": "Product",
+    "type": "object",
+    "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "discount",
+        "type": "float"
+      },
+      {
+        "name": "warrantyMonths",
+        "type": "integer"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "Product",
+    "type": "object",
+    "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "discount",
+        "type": "float"
+      },
+      {
+        "name": "warrantyMonths",
+        "type": "integer"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Category",
+        "type": "object",
+        "schema_id": "cccc3333-4444-5555-6666-777777777777",
+        "fields": [
+          {
+            "name": "categoryName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Product",
+    "type": "object",
+    "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "discount",
+        "type": "float"
+      },
+      {
+        "name": "warrantyMonths",
+        "type": "integer"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Supplier",
+        "type": "object",
+        "schema_id": "bbbb2222-3333-4444-5555-666666666666",
+        "fields": [
+          {
+            "name": "supplierName",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "reputation",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Product",
+    "type": "object",
+    "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      }
+    ],
+    "children": []
+  },
+  "query_005": {
+    "name": "Product",
+    "type": "object",
+    "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+    "fields": [
+      {
+        "name": "productName",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "type": "float"
+      },
+      {
+        "name": "stockQuantity",
+        "type": "integer"
+      },
+      {
+        "name": "discount",
+        "type": "float"
+      },
+      {
+        "name": "warrantyMonths",
+        "type": "integer"
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime"
+      }
+    ],
+    "children": [
+      {
+        "name": "Review",
+        "type": "array",
+        "schema_id": "dddd4444-5555-6666-7777-888888888888",
+        "fields": [
+          {
+            "name": "rating",
+            "type": "integer"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

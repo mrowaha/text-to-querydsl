@@ -1,0 +1,21 @@
+{
+  "query_001": [
+    "Retrieve all reviews where rating equals 5"
+  ],
+  "query_002": [
+    "Find reviews where the createdAt date is within the last 30 days"
+  ],
+  "query_003": [
+    "Find reviews where the comment contains the phrase \"good quality\"",
+    "Find reviews where the comment contains quality-related terms such as \"good quality\", \"excellent quality\", or \"high quality\"",
+    "Find reviews with high ratings (e.g., rating >= 4) that mention quality in the comment",
+    "Find recent reviews (based on createdAt) that mention quality in the comment",
+    "Find reviews mentioning quality in the comment with specific rating thresholds (e.g., rating = 5)"
+  ],
+  "query_004": [
+    "Get reviews for products in the electronics category"
+  ],
+  "query_005": [
+    "Find reviews where the associated customer's email contains \"gmail.com\""
+  ]
+}

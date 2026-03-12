@@ -1,0 +1,165 @@
+{
+  "query_001": {
+    "query": "Inventory items with stock below 20",
+    "pruned_schema": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "fields": [
+        {
+          "name": "stockQuantity",
+          "type": "integer"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "lt": {
+          "field": "stockQuantity",
+          "value": 20
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Inventory items in warehouse A",
+    "pruned_schema": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Warehouse",
+          "type": "object",
+          "schema_id": "bbbb2222-cccc-3333-dddd-444455556666",
+          "fields": [
+            {
+              "name": "warehouseName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Warehouse": {
+          "queryDsl": {
+            "eq": {
+              "field": "warehouseName",
+              "value": "A"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Inventory items expiring within 30 days",
+    "pruned_schema": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "fields": [
+        {
+          "name": "expiryDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "between": {
+          "field": "expiryDate",
+          "value": [
+            {
+              "currentDate": {}
+            },
+            {
+              "add": [
+                {
+                  "currentDate": {}
+                },
+                30
+              ]
+            }
+          ]
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_004": {
+    "query": "Inventory items from supplier XYZ",
+    "pruned_schema": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Supplier",
+          "type": "object",
+          "schema_id": "cccc3333-dddd-4444-eeee-555566667777",
+          "fields": [
+            {
+              "name": "supplierName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Supplier": {
+          "queryDsl": {
+            "eq": {
+              "field": "supplierName",
+              "value": "XYZ"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Inventory items added last week",
+    "pruned_schema": {
+      "name": "InventoryItem",
+      "type": "object",
+      "schema_id": "aaaa1111-bbbb-2222-cccc-333344445555",
+      "fields": [
+        {
+          "name": "addedDate",
+          "type": "datetime"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "gt": {
+          "field": "addedDate",
+          "value": {
+            "subtract": [
+              {
+                "currentDate": {}
+              },
+              7
+            ]
+          }
+        }
+      },
+      "relations": {}
+    }
+  }
+}

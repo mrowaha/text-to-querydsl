@@ -1,0 +1,20 @@
+{
+  "query_001": [
+    "Find all invoices where the status is \"paid\""
+  ],
+  "query_002": [
+    "Retrieve all invoices where the invoiceDate is in December 2024"
+  ],
+  "query_003": [
+    "Find invoices where totalAmount is greater than 1000"
+  ],
+  "query_004": [
+    "Retrieve invoices where the associated customer's city is Ankara"
+  ],
+  "query_005": [
+    "Find invoices where the due date is before the current date and the status is not \"paid\"",
+    "Find invoices where the due date is before the current date and no payment records exist",
+    "Find invoices where the due date is before the current date and the total amount paid is less than the total amount",
+    "Find invoices where the due date is before the current date regardless of payment status"
+  ]
+}

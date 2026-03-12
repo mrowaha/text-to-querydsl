@@ -1,0 +1,168 @@
+{
+  "query_001": {
+    "name": "Invoice",
+    "type": "object",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "fields": [
+      {
+        "name": "invoiceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "taxAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_002": {
+    "name": "Invoice",
+    "type": "object",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "fields": [
+      {
+        "name": "invoiceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "taxAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Invoice",
+    "type": "object",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "fields": [
+      {
+        "name": "totalAmount",
+        "type": "float"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Invoice",
+    "type": "object",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "fields": [
+      {
+        "name": "invoiceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "taxAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Customer",
+        "type": "object",
+        "schema_id": "ffff2222-aaaa-3333-bbbb-444455556666",
+        "fields": [
+          {
+            "name": "customerName",
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "customerType",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Invoice",
+    "type": "object",
+    "schema_id": "eeee1111-ffff-2222-aaaa-333344445555",
+    "fields": [
+      {
+        "name": "invoiceDate",
+        "type": "datetime"
+      },
+      {
+        "name": "dueDate",
+        "type": "datetime"
+      },
+      {
+        "name": "totalAmount",
+        "type": "float"
+      },
+      {
+        "name": "taxAmount",
+        "type": "float"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Payment",
+        "type": "object",
+        "schema_id": "aaaa3333-bbbb-4444-cccc-555566667777",
+        "fields": [
+          {
+            "name": "paymentMethod",
+            "type": "string"
+          },
+          {
+            "name": "paymentDate",
+            "type": "datetime"
+          },
+          {
+            "name": "amountPaid",
+            "type": "float"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+}

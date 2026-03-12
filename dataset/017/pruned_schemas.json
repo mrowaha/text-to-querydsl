@@ -1,0 +1,337 @@
+{
+  "query_001": {
+    "name": "Film",
+    "type": "object",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Production",
+        "type": "object",
+        "schema_id": "production-yy22-xx33-ww44-vv55",
+        "fields": [
+          {
+            "name": "startDate",
+            "type": "date"
+          },
+          {
+            "name": "endDate",
+            "type": "date"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Film",
+    "type": "object",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Production",
+        "type": "object",
+        "schema_id": "production-yy22-xx33-ww44-vv55",
+        "fields": [
+          {
+            "name": "startDate",
+            "type": "date"
+          },
+          {
+            "name": "endDate",
+            "type": "date"
+          }
+        ],
+        "children": [
+          {
+            "name": "Director",
+            "type": "object",
+            "schema_id": "director-uu66-tt77-ss88-rr99",
+            "fields": [
+              {
+                "name": "directorName",
+                "type": "string"
+              },
+              {
+                "name": "nationality",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_003": {
+    "name": "Film",
+    "type": "object",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Budget",
+        "type": "object",
+        "schema_id": "budget-dd33-cc44-bb55-aa66",
+        "fields": [
+          {
+            "name": "totalBudget",
+            "type": "float"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_004": {
+    "name": "Film",
+    "type": "object",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Cast",
+        "type": "array",
+        "schema_id": "cast-qq00-pp11-oo22-nn33",
+        "fields": [
+          {
+            "name": "castId",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "Actor",
+            "type": "object",
+            "schema_id": "actor-pp11-oo22-nn33-mm44",
+            "fields": [
+              {
+                "name": "actorName",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "Award",
+                "type": "array",
+                "schema_id": "award-tt77-ss88-rr99-qq00",
+                "fields": [
+                  {
+                    "name": "awardName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "year",
+                    "type": "integer"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Role",
+            "type": "object",
+            "schema_id": "role-mm44-ll55-kk66-jj77",
+            "fields": [
+              {
+                "name": "roleName",
+                "type": "string"
+              },
+              {
+                "name": "roleType",
+                "type": "string"
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Film",
+    "type": "object",
+    "schema_id": "film-root-zz11-yy22-xx33-ww44",
+    "fields": [
+      {
+        "name": "filmId",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "name": "productionStatus",
+        "type": "string"
+      },
+      {
+        "name": "releaseDate",
+        "type": "date"
+      },
+      {
+        "name": "runtime",
+        "type": "integer"
+      }
+    ],
+    "children": [
+      {
+        "name": "Location",
+        "type": "array",
+        "schema_id": "location-hh99-gg00-ff11-ee22",
+        "fields": [
+          {
+            "name": "locationId",
+            "type": "string"
+          }
+        ],
+        "children": [
+          {
+            "name": "ShootingLocation",
+            "type": "object",
+            "schema_id": "shootinglocation-gg00-ff11-ee22-dd33",
+            "fields": [
+              {
+                "name": "locationName",
+                "type": "string"
+              }
+            ],
+            "children": [
+              {
+                "name": "City",
+                "type": "object",
+                "schema_id": "city-ff11-ee22-dd33-cc44",
+                "fields": [
+                  {
+                    "name": "cityName",
+                    "type": "string"
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "Country",
+                    "type": "object",
+                    "schema_id": "country-vv55-uu66-tt77-ss88",
+                    "fields": [
+                      {
+                        "name": "countryName",
+                        "type": "string"
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

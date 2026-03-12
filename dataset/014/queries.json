@@ -1,0 +1,372 @@
+{
+  "query_001": {
+    "query": "Find all orders from Istanbul customers",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "fields": [],
+      "children": [
+        {
+          "name": "Customer",
+          "type": "object",
+          "schema_id": "customer-2b3c-4d5e-6f7a-8b9c",
+          "fields": [],
+          "children": [
+            {
+              "name": "Address",
+              "type": "array",
+              "schema_id": "address-3c4d-5e6f-7a8b-9c0d",
+              "fields": [],
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                  "fields": [
+                    {
+                      "name": "cityName",
+                      "type": "string"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Customer": {
+          "queryDsl": {},
+          "relations": {
+            "Address": {
+              "queryDsl": {},
+              "relations": {
+                "City": {
+                  "queryDsl": {
+                    "eq": {
+                      "field": "cityName",
+                      "value": "Istanbul"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_002": {
+    "query": "Show products from international sellers",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+          "fields": [],
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Seller",
+                  "type": "object",
+                  "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+                  "fields": [],
+                  "children": [
+                    {
+                      "name": "Warehouse",
+                      "type": "array",
+                      "schema_id": "warehouse-2f3a-4b5c-6d7e-8f9a",
+                      "fields": [],
+                      "children": [
+                        {
+                          "name": "Location",
+                          "type": "object",
+                          "schema_id": "location-3a4b-5c6d-7e8f-9a0b",
+                          "fields": [],
+                          "children": [
+                            {
+                              "name": "City",
+                              "type": "object",
+                              "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                              "fields": [],
+                              "children": [
+                                {
+                                  "name": "Country",
+                                  "type": "object",
+                                  "schema_id": "country-5e6f-7a8b-9c0d-1e2f",
+                                  "fields": [
+                                    {
+                                      "name": "countryName",
+                                      "type": "string"
+                                    }
+                                  ],
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {},
+          "relations": {
+            "Product": {
+              "queryDsl": {},
+              "relations": {
+                "Seller": {
+                  "queryDsl": {},
+                  "relations": {
+                    "Warehouse": {
+                      "queryDsl": {},
+                      "relations": {
+                        "Location": {
+                          "queryDsl": {},
+                          "relations": {
+                            "City": {
+                              "queryDsl": {},
+                              "relations": {
+                                "Country": {
+                                  "queryDsl": {
+                                    "ne": {
+                                      "field": "countryName",
+                                      "value": "Turkey"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Find orders with express shipping to Ankara",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "fields": [],
+      "children": [
+        {
+          "name": "Shipment",
+          "type": "object",
+          "schema_id": "shipment-5a6b-7c8d-9e0f-1a2b",
+          "fields": [
+            {
+              "name": "deliveryType",
+              "type": "string"
+            }
+          ],
+          "children": [
+            {
+              "name": "ShippingAddress",
+              "type": "object",
+              "schema_id": "shippingaddress-7c8d-9e0f-1a2b-3c4d",
+              "fields": [],
+              "children": [
+                {
+                  "name": "City",
+                  "type": "object",
+                  "schema_id": "city-4d5e-6f7a-8b9c-0d1e",
+                  "fields": [
+                    {
+                      "name": "cityName",
+                      "type": "string"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {},
+    "relations": {
+      "Shipment": {
+        "queryDsl": {
+          "eq": {
+            "field": "deliveryType",
+            "value": "express"
+          }
+        },
+        "relations": {
+          "ShippingAddress": {
+            "queryDsl": {},
+            "relations": {
+              "City": {
+                "queryDsl": {
+                  "eq": {
+                    "field": "cityName",
+                    "value": "Ankara"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Products with discounts over 30 percent",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+          "fields": [],
+          "children": [
+            {
+              "name": "Discount",
+              "type": "object",
+              "schema_id": "discount-4f5a-6b7c-8d9e-0f1a",
+              "fields": [
+                {
+                  "name": "discountPercent",
+                  "type": "float"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {},
+          "relations": {
+            "Discount": {
+              "queryDsl": {
+                "gt": {
+                  "field": "discountPercent",
+                  "value": 30
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_005": {
+    "query": "Show sellers with rating above 4.5",
+    "pruned_schema": {
+      "name": "Order",
+      "type": "object",
+      "schema_id": "order-root-1a2b-3c4d-5e6f-7a8b",
+      "fields": [],
+      "children": [
+        {
+          "name": "OrderItem",
+          "type": "array",
+          "schema_id": "orderitem-8b9c-0d1e-2f3a-4b5c",
+          "fields": [],
+          "children": [
+            {
+              "name": "Product",
+              "type": "object",
+              "schema_id": "product-9c0d-1e2f-3a4b-5c6d",
+              "fields": [],
+              "children": [
+                {
+                  "name": "Seller",
+                  "type": "object",
+                  "schema_id": "seller-0d1e-2f3a-4b5c-6d7e",
+                  "fields": [],
+                  "children": [
+                    {
+                      "name": "SellerRating",
+                      "type": "object",
+                      "schema_id": "sellerrating-1e2f-3a4b-5c6d-7e8f",
+                      "fields": [
+                        {
+                          "name": "averageRating",
+                          "type": "float"
+                        }
+                      ],
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "OrderItem": {
+          "queryDsl": {},
+          "relations": {
+            "Product": {
+              "queryDsl": {},
+              "relations": {
+                "Seller": {
+                  "queryDsl": {},
+                  "relations": {
+                    "SellerRating": {
+                      "queryDsl": {
+                        "gt": {
+                          "field": "averageRating",
+                          "value": 4.5
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

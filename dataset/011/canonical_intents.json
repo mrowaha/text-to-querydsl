@@ -1,0 +1,17 @@
+{
+  "query_001": [
+    "Find inventory items where stock quantity is less than 20"
+  ],
+  "query_002": [
+    "Retrieve all inventory items where the associated warehouse name is \"A\""
+  ],
+  "query_003": [
+    "Find all inventory items where the expiry date is within the next 30 days"
+  ],
+  "query_004": [
+    "Retrieve inventory items where the supplier name is \"XYZ\""
+  ],
+  "query_005": [
+    "Find inventory items where addedDate is within the last 7 days"
+  ]
+}

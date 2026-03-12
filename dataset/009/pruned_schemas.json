@@ -1,0 +1,188 @@
+{
+  "query_001": {
+    "name": "Employee",
+    "type": "object",
+    "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+    "fields": [
+      {
+        "name": "employeeName",
+        "type": "string"
+      },
+      {
+        "name": "hireDate",
+        "type": "datetime"
+      },
+      {
+        "name": "salary",
+        "type": "float"
+      },
+      {
+        "name": "performanceRating",
+        "type": "string"
+      },
+      {
+        "name": "yearsOfExperience",
+        "type": "integer"
+      },
+      {
+        "name": "workLocation",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Department",
+        "type": "object",
+        "schema_id": "dddd2222-eeee-3333-ffff-444455556666",
+        "fields": [
+          {
+            "name": "departmentName",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_002": {
+    "name": "Employee",
+    "type": "object",
+    "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+    "fields": [
+      {
+        "name": "employeeName",
+        "type": "string"
+      },
+      {
+        "name": "hireDate",
+        "type": "datetime"
+      },
+      {
+        "name": "salary",
+        "type": "float"
+      },
+      {
+        "name": "performanceRating",
+        "type": "string"
+      },
+      {
+        "name": "yearsOfExperience",
+        "type": "integer"
+      },
+      {
+        "name": "workLocation",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_003": {
+    "name": "Employee",
+    "type": "object",
+    "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+    "fields": [
+      {
+        "name": "employeeName",
+        "type": "string"
+      },
+      {
+        "name": "hireDate",
+        "type": "datetime"
+      },
+      {
+        "name": "salary",
+        "type": "float"
+      },
+      {
+        "name": "performanceRating",
+        "type": "string"
+      },
+      {
+        "name": "yearsOfExperience",
+        "type": "integer"
+      },
+      {
+        "name": "workLocation",
+        "type": "string"
+      }
+    ],
+    "children": []
+  },
+  "query_004": {
+    "name": "Employee",
+    "type": "object",
+    "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+    "fields": [
+      {
+        "name": "employeeName",
+        "type": "string"
+      },
+      {
+        "name": "hireDate",
+        "type": "datetime"
+      },
+      {
+        "name": "salary",
+        "type": "float"
+      },
+      {
+        "name": "performanceRating",
+        "type": "string"
+      },
+      {
+        "name": "yearsOfExperience",
+        "type": "integer"
+      },
+      {
+        "name": "workLocation",
+        "type": "string"
+      }
+    ],
+    "children": [
+      {
+        "name": "Office",
+        "type": "object",
+        "schema_id": "eeee3333-ffff-4444-aaaa-555566667777",
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "query_005": {
+    "name": "Employee",
+    "type": "object",
+    "schema_id": "cccc1111-dddd-2222-eeee-333344445555",
+    "fields": [
+      {
+        "name": "employeeName",
+        "type": "string"
+      },
+      {
+        "name": "hireDate",
+        "type": "datetime"
+      },
+      {
+        "name": "salary",
+        "type": "float"
+      },
+      {
+        "name": "performanceRating",
+        "type": "string"
+      },
+      {
+        "name": "yearsOfExperience",
+        "type": "integer"
+      },
+      {
+        "name": "workLocation",
+        "type": "string"
+      }
+    ],
+    "children": []
+  }
+}

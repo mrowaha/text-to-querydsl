@@ -1,0 +1,158 @@
+{
+  "query_001": {
+    "query": "Products with price less than 50",
+    "pruned_schema": {
+      "name": "Product",
+      "type": "object",
+      "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+      "fields": [
+        {
+          "name": "price",
+          "type": "float"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "lt": {
+          "field": "price",
+          "value": 50
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_002": {
+    "query": "Products in Electronics category",
+    "pruned_schema": {
+      "name": "Product",
+      "type": "object",
+      "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Category",
+          "type": "object",
+          "schema_id": "cccc3333-4444-5555-6666-777777777777",
+          "fields": [
+            {
+              "name": "categoryName",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Category": {
+          "queryDsl": {
+            "eq": {
+              "field": "categoryName",
+              "value": "Electronics"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_003": {
+    "query": "Products from suppliers in China",
+    "pruned_schema": {
+      "name": "Product",
+      "type": "object",
+      "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Supplier",
+          "type": "object",
+          "schema_id": "bbbb2222-3333-4444-5555-666666666666",
+          "fields": [
+            {
+              "name": "country",
+              "type": "string"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Supplier": {
+          "queryDsl": {
+            "eq": {
+              "field": "country",
+              "value": "China"
+            }
+          }
+        }
+      }
+    }
+  },
+  "query_004": {
+    "query": "Products with stock quantity below 10",
+    "pruned_schema": {
+      "name": "Product",
+      "type": "object",
+      "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+      "fields": [
+        {
+          "name": "stockQuantity",
+          "type": "integer"
+        }
+      ],
+      "children": []
+    },
+    "query_dsl": {
+      "queryDsl": {
+        "lt": {
+          "field": "stockQuantity",
+          "value": 10
+        }
+      },
+      "relations": {}
+    }
+  },
+  "query_005": {
+    "query": "Products with rating above 4",
+    "pruned_schema": {
+      "name": "Product",
+      "type": "object",
+      "schema_id": "aaaa1111-2222-3333-4444-555555555555",
+      "fields": [],
+      "children": [
+        {
+          "name": "Review",
+          "type": "array",
+          "schema_id": "dddd4444-5555-6666-7777-888888888888",
+          "fields": [
+            {
+              "name": "rating",
+              "type": "integer"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    "query_dsl": {
+      "queryDsl": {},
+      "relations": {
+        "Review": {
+          "queryDsl": {
+            "gt": {
+              "field": "rating",
+              "value": 4
+            }
+          }
+        }
+      }
+    }
+  }
+}
